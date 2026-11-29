@@ -1,0 +1,606 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Декабрьские акции Ниндзя</title>
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Onest:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: шапка с итогами → фон месяца → календарь-сетка (пн–вс) → карточки акций по датам → розыгрыши → экономика → чек-лист Goulash */
+:root{
+  --bg:#f3f6f2; --surface:#ffffff; --surface2:#eaf0e9; --ink:#15211a; --muted:#5a6a60; --line:#d8e1d8;
+  --accent:#1c8c4c; --accent-soft:#dcefe2;
+  --promo:#c8571f; --promo-soft:#fbe7dc;
+  --raffle:#6d45c9; --raffle-soft:#ece5fb;
+  --sms:#2470a8; --sms-soft:#e0edf7;
+  --hol:#9a6a00; --hol-soft:#fbf0d2;
+  --f-display:"Unbounded", "Arial Black", system-ui, sans-serif;
+  --f-body:"Onest", -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0f1512; --surface:#17201b; --surface2:#1d2822; --ink:#e7efe9; --muted:#9aab9f; --line:#2b3830;
+  --accent:#5fd08e; --accent-soft:#1d3527;
+  --promo:#f08a52; --promo-soft:#3a2418;
+  --raffle:#a98bf0; --raffle-soft:#2a2240;
+  --sms:#6db3e8; --sms-soft:#172c3c;
+  --hol:#e3b847; --hol-soft:#332a12; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --bg:#0f1512; --surface:#17201b; --surface2:#1d2822; --ink:#e7efe9; --muted:#9aab9f; --line:#2b3830;
+  --accent:#5fd08e; --accent-soft:#1d3527;
+  --promo:#f08a52; --promo-soft:#3a2418;
+  --raffle:#a98bf0; --raffle-soft:#2a2240;
+  --sms:#6db3e8; --sms-soft:#172c3c;
+  --hol:#e3b847; --hol-soft:#332a12; color-scheme:dark }
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.55}
+.wrap{max-width:1080px;margin:0 auto;padding-inline:16px;padding-block:28px 64px;display:grid;gap:36px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.2}
+h1{font-size:clamp(26px,5vw,40px);font-weight:700}
+h2{font-size:20px;font-weight:700}
+h3{font-size:15px;font-weight:600;font-family:var(--f-body)}
+p{margin:0}
+.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.muted{color:var(--muted)}
+section{display:grid;gap:14px}
+.sec-head{display:grid;gap:4px}
+
+/* header */
+header{display:grid;gap:14px}
+.stats{display:flex;flex-wrap:wrap;gap:10px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;display:grid;gap:2px;min-width:0}
+.stat b{font-family:var(--f-display);font-size:22px;font-variant-numeric:tabular-nums}
+.stat span{font-size:12.5px;color:var(--muted)}
+
+/* background mechanics */
+.bgrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.bgitem{background:var(--surface2);border-radius:10px;padding:12px 14px;display:grid;gap:4px;min-width:0}
+.bgitem p{font-size:13.5px}
+
+/* legend + chips */
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.chip{display:block;font-size:11.5px;line-height:1.3;padding:3px 6px;border-radius:5px;text-decoration:none;font-weight:500}
+.c-promo{background:var(--promo-soft);color:var(--promo)}
+.c-raffle{background:var(--raffle-soft);color:var(--raffle)}
+.c-sms{background:var(--sms-soft);color:var(--sms)}
+.c-hol{background:var(--hol-soft);color:var(--hol)}
+a.chip:hover,a.chip:focus-visible{outline:2px solid currentColor;outline-offset:1px}
+
+/* calendar */
+.cal-scroll{overflow-x:auto}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(118px,1fr));gap:6px;min-width:860px}
+.dow{font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.06em;padding:0 4px}
+.day{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px;min-height:96px;display:flex;flex-direction:column;gap:4px}
+.day.off{background:transparent;border-style:dashed;opacity:.5}
+.day.we .num{color:var(--promo)}
+.num{font-family:var(--f-display);font-size:14px;font-variant-numeric:tabular-nums}
+
+/* cards */
+.list{display:grid;gap:12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;display:grid;gap:10px;scroll-margin-top:16px}
+.card:target{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.card-top{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:baseline;justify-content:space-between}
+.when{font-family:var(--f-display);font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.kv{display:grid;grid-template-columns:130px 1fr;gap:6px 14px;font-size:14px}
+.kv dt{color:var(--muted)}
+.kv dd{margin:0;min-width:0}
+@media(max-width:560px){.kv{grid-template-columns:1fr;gap:2px}.kv dd{margin-bottom:6px}}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;background:var(--surface2);border:1px solid var(--line);border-radius:5px;padding:1px 6px}
+.plat{display:inline-flex;gap:6px;flex-wrap:wrap}
+.plat span{font-size:11.5px;font-weight:700;border:1px solid var(--line);border-radius:99px;padding:1px 8px;color:var(--muted)}
+.copy{font-size:14px;background:var(--surface2);border-radius:8px;padding:10px 12px;white-space:pre-line}
+.k-promo{border-left:4px solid var(--promo)}
+.k-raffle{border-left:4px solid var(--raffle)}
+.k-sms{border-left:4px solid var(--sms)}
+
+/* tables */
+.tbl-wrap{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:560px}
+th,td{text-align:left;padding:9px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+tfoot td{font-weight:700}
+
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;display:grid;gap:8px;min-width:0}
+.box ul{margin:0;padding-left:18px;display:grid;gap:5px;font-size:14px}
+.checks{list-style:none;padding:0!important}
+.checks li{display:flex;gap:8px;align-items:flex-start}
+.checks input{margin-top:4px;accent-color:var(--accent);width:16px;height:16px;flex:0 0 auto}
+.checks label{cursor:pointer}
+.foot{font-size:13px;color:var(--muted)}
+</style>
+<style>html{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<p style="max-width:1080px;margin:16px auto 0;padding-inline:16px;font-size:14px"><a href="index.html" style="color:var(--accent)">← Все планы</a></p>
+
+<style>.c-plan{background:var(--accent-soft);color:var(--accent)}.c-vkm{background:var(--surface2);color:var(--ink);border:1px solid var(--line)}
+.c-max{background:var(--raffle-soft);color:var(--raffle);font-weight:700}</style>
+<div class="wrap">
+
+<header>
+  <span class="eyebrow">Ниндзя · Можга · декабрь 2026</span>
+  <h1>Акции и розыгрыши на декабрь</h1>
+  <p class="muted" style="max-width:70ch">Скидок почти нет, работаем подарками к заказу 2–3 раза в неделю, предзаказами к 31-му и MAX. С 1-го принимаем предзаказы, 5-го отмечаем Международный день ниндзя, с 11-го в MAX идёт адвент-календарь, 25-го разыгрываем ёлку. Новогодние каникулы в этот раз с 31 декабря по 10 января, 31-е выходной.</p>
+  <div class="stats">
+    <div class="stat"><b>1.12</b><span>старт предзаказов на 31.12 и 1.01</span></div>
+    <div class="stat"><b>14 дней</b><span>адвент-календарь в MAX, 11–24.12</span></div>
+    <div class="stat"><b>3</b><span>крупных розыгрыша с Ozon/WB, включая ёлку</span></div>
+    <div class="stat"><b>5</b><span>еженедельных розыгрышей новинок</span></div>
+    <div class="stat"><b>12</b><span>дней с подарком к заказу</span></div>
+  </div>
+</header>
+
+<section>
+  <div class="sec-head"><span class="eyebrow">Проверила календарь</span><h2>Даты месяца</h2></div>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Дата</th><th>Что</th><th>Берём в план?</th></tr></thead>
+    <tbody>
+      <tr><td>вт 1.12</td><td>Начало зимы</td><td>Да: старт предзаказов</td></tr>
+      <tr><td>пт 4.12</td><td>День «Закажи подарок Деду Морозу»</td><td>Да: повод для поста про предзаказ</td></tr>
+      <tr><td><b>сб 5.12</b></td><td><b>Международный день ниндзя</b></td><td><b>Да, главный повод месяца для бренда.</b> Совпадает с итогами текущего крупного розыгрыша</td></tr>
+      <tr><td>ср 9.12</td><td>День Героев Отечества</td><td>Нет, не для еды</td></tr>
+      <tr><td>сб 12.12</td><td>День Конституции</td><td>Нет, рабочий день, повода нет</td></tr>
+      <tr><td>вс 13.12</td><td>День горячего какао</td><td>Да, как контент: окно адвента про горячее, воки и супы</td></tr>
+      <tr><td><b>сб 19.12</b></td><td><b>Николин день</b>, детям дарят подарки</td><td><b>Да:</b> пост про кидс бокс, окно адвента</td></tr>
+      <tr><td>пн 21.12</td><td>Зимнее солнцестояние, самая длинная ночь</td><td>Да: окно адвента</td></tr>
+      <tr><td>вт 22.12</td><td>День энергетика</td><td>Нет</td></tr>
+      <tr><td>пт 25.12</td><td>Католическое Рождество</td><td>Только как дата итогов розыгрыша ёлки</td></tr>
+      <tr><td>вс 27.12</td><td>День спасателя</td><td>Нет</td></tr>
+      <tr><td><b>чт 31.12</b></td><td><b>Новый год, выходной день.</b> Каникулы 31.12–10.01</td><td>Предзаказы, режим работы, поздравление</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <div class="sec-head"><span class="eyebrow">Работает весь месяц</span><h2>Фон</h2></div>
+  <div class="bgrow">
+    <div class="bgitem"><h3>Счастливые часы</h3><p>Пн–Пт 11:00–16:00 в новом расширенном формате. Упоминаем расширение в постах и сторис, особенно в первую неделю.</p></div>
+    <div class="bgitem"><h3>Подарки к заказу</h3><p>От 1 400 ₽ ролл, от 2 000 ₽ два. Бестселлеры в подарках заменить на низкооборотные, как решили по итогам октября.</p></div>
+    <div class="bgitem"><h3>Доставка</h3><p>Заказ от 200 ₽, доставка 150 ₽, от 1 000 ₽ бесплатно. Самовывоз есть. В каждом посте с розыгрышем: приз идёт подарком к заказу от 200 ₽.</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><span class="eyebrow">Календарь</span><h2>Декабрь по дням</h2><p class="muted" style="font-size:13.5px">Нажмите на событие, чтобы перейти к описанию.</p></div>
+  <div class="legend">
+    <span><i style="background:var(--raffle)"></i>MAX</span>
+    <span><i style="background:var(--promo)"></i>Акция / предзаказ</span>
+    <span><i style="background:var(--sms)"></i>SMS / розыгрыш новинок</span>
+    <span><i style="background:var(--hol)"></i>Дата</span>
+    <span><i style="background:var(--ink)"></i>Рассылка ВК</span>
+  </div>
+  <div class="cal-scroll"><div class="cal" id="cal"></div></div>
+</section>
+
+<section>
+  <div class="sec-head"><span class="eyebrow">Главное в декабре</span><h2>Предзаказы на 31.12 и 1.01</h2></div>
+  <article class="card k-promo" id="pre">
+    <div class="card-top"><h3>Новый год без готовки</h3><span class="when">приём с вт 1.12, подарок до вс 20.12</span></div>
+    <dl class="kv">
+      <dt>Механика</dt><dd>Гость заранее оформляет заказ на 31.12 или 1.01 и выбирает время. Кто оформил до 20.12, получает подарок.</dd>
+      <dt>Промокод</dt><dd><code>ПРЕДЗАКАЗ</code>: роллер с курицей в подарок к предзаказу от 1 500 ₽</dd>
+      <dt>Слоты</dt><dd>Лимит заказов на каждый час 31-го считаем с кухней заранее. Когда слот заполнен, закрываем его. В постах честно пишем «осталось мало времени на 18:00–20:00», это лучше любой скидки.</dd>
+      <dt>Решить с руководителем</dt><dd>Во сколько последний заказ 31-го, работаете ли 1.01 и с какого часа</dd>
+      <dt>Где анонсируем</dt><dd>Баннер на сайте и в приложении, push, все соцсети 1.12, закреп в MAX. Напоминания 11.12, 18.12 (подарок сгорает 20-го) и 28.12 (последние слоты)</dd>
+    </dl>
+  </article>
+</section>
+
+<section>
+  <div class="sec-head"><span class="eyebrow">Новое</span><h2>Что придумала на декабрь</h2></div>
+  <div class="list">
+
+    <article class="card k-promo" id="ninja">
+      <div class="card-top"><h3>Международный день ниндзя</h3><span class="when">сб 5.12</span></div>
+      <dl class="kv">
+        <dt>Почему</dt><dd>Профессиональный праздник бренда, такой повод есть только у вас. В этот же день заканчивается текущий крупный розыгрыш.</dd>
+        <dt>Механика</dt><dd>Весь день двойные баллы за заказы в боте. В MAX и ВК квиз «Насколько ты ниндзя»: 5 вопросов про меню и кухню. Все, кто ответил, получают код на пиццу. Вечером итоги крупного розыгрыша и старт нового.</dd>
+        <dt>Промокод</dt><dd><code>НИНДЗЯ</code>: пицца 25 см в подарок к заказу от 1 500 ₽, действует 5–7.12</dd>
+        <dt>Цена для вас</dt><dd>Почти ноль: баллы тратятся потом и только на подарки с высокой маржой</dd>
+      </dl>
+      <div class="copy">Сегодня Международный день ниндзя. Мы проверили, это правда такой праздник.
+Отмечаем как умеем: весь день двойные баллы за каждый заказ.
+А ниже квиз из пяти вопросов. Кто ответит, получит код на пиццу в подарок к заказу от 1 500 ₽, даже если ошибётся.</div>
+    </article>
+
+    <article class="card k-promo" id="corp">
+      <div class="card-top"><h3>Корпоратив без готовки</h3><span class="when">анонс пн 7.12, заказы на 21–30.12</span></div>
+      <dl class="kv">
+        <dt>Механика</dt><dd>Сеты и пиццы на офис к нужному времени, предзаказ минимум за день</dd>
+        <dt>Промокод</dt><dd><code>ОФИС</code>: пицца 30 см в подарок к заказу от 5 000 ₽</dd>
+        <dt>Где</dt><dd>Пост во ВКонтакте (там 16 000 подписчиков, много работающих), пост в местных пабликах Можги. Админу дать фразу для звонков: «Если у вас на работе корпоратив, можем привезти к нужному часу»</dd>
+      </dl>
+    </article>
+
+    <article class="card k-promo" id="kids">
+      <div class="card-top"><h3>Николин день: напоминаем про кидс бокс</h3><span class="when">сб 19.12</span></div>
+      <dl class="kv">
+        <dt>Механика</dt><dd>Без подарка к боксу, это дорого. Просто пост во всех соцсетях: «в Николин день детям дарят подарки, а у нас для них есть свой бокс с игрушкой»</dd>
+      </dl>
+    </article>
+
+  </div>
+</section>
+
+<section id="gifts">
+  <div class="sec-head"><span class="eyebrow">2–3 раза в неделю · один день</span><h2>Подарки к заказу</h2><p class="muted" style="font-size:13.5px">Каждая акция действует один день. Утром пост во всех соцсетях: MAX, TG, ВК, IG. В 15:00 рассылка в Goulash и рассылка сообщений ВК, чтобы успели заказать на вечер.</p></div>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>День</th><th>Подарок</th><th>Порог</th><th>Код</th></tr></thead>
+    <tbody>
+      <tr><td>ср 2.12</td><td>ролл классический с курицей</td><td>от 1 200 ₽</td><td><code>РОЛЛСРЕДА</code></td></tr>
+      <tr><td>пт 4.12</td><td>паста Карбонара</td><td>от 1 500 ₽</td><td><code>ПАСТАПТ</code></td></tr>
+      <tr><td>сб 5.12</td><td>пицца 25 см, День ниндзя</td><td>от 1 500 ₽</td><td><code>НИНДЗЯ</code></td></tr>
+      <tr><td>вт 8.12</td><td>вок с курицей</td><td>от 1 500 ₽</td><td><code>ВОКВТ</code></td></tr>
+      <tr><td>пт 11.12</td><td>Кальцоне Чизбургер</td><td>от 1 500 ₽</td><td><code>КАЛЬЦОНЕ</code></td></tr>
+      <tr><td>вт 15.12</td><td>роллер с курицей</td><td>от 1 200 ₽</td><td><code>РОЛЛЕРВТ</code></td></tr>
+      <tr><td>чт 17.12</td><td>паста Карбонара</td><td>от 1 500 ₽</td><td><code>ПАСТАЧТ</code></td></tr>
+      <tr><td>вт 22.12</td><td>пицца 25 см</td><td>от 1 800 ₽</td><td><code>ПИЦЦАВТ</code></td></tr>
+      <tr><td>чт 24.12</td><td>Сет Фреш</td><td>от 2 500 ₽</td><td><code>ФРЕШ</code></td></tr>
+      <tr><td>сб 26.12</td><td>вок с курицей</td><td>от 1 500 ₽</td><td><code>ВОКСБ</code></td></tr>
+      <tr><td>пн 28.12</td><td>паста Карбонара</td><td>от 1 500 ₽</td><td><code>ПАСТАПН</code></td></tr>
+      <tr><td>ср 30.12</td><td>пицца 25 см</td><td>от 2 000 ₽</td><td><code>ПИЦЦАНГ</code></td></tr>
+      </tbody>
+  </table></div>
+  <p class="foot">Пицца 25 см берётся из подарочного списка, где маржа от 80%, хиты группы A не дарим. 28.12 в ту же рассылку добавляем «последние слоты на 31-е». В Goulash общие рассылки шлём push-уведомлением, SMS остаются только для сегментов: так никто не получит больше 2–3 сообщений в неделю.</p>
+</section>
+
+<section>
+  <div class="sec-head"><span class="eyebrow">MAX · 11–24 декабря</span><h2>Адвент-календарь</h2><p class="muted" style="font-size:13.5px">Каждый день в 10:00 открываем окно. Всё недорогое: баллы бота, подарки-новинки, колесо удачи. Скидок на весь заказ нет.</p></div>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>День</th><th>Окно</th><th>Что получает подписчик</th><th>Код</th></tr></thead>
+    <tbody>
+      <tr><td>пт 11.12</td><td>Открытие</td><td>+100 баллов всем, кто нажал реакцию</td><td>в боте</td></tr>
+      <tr><td>сб 12.12</td><td>Соус дня</td><td>Соус в подарок к любому заказу, только сегодня</td><td><code>СОУС</code></td></tr>
+      <tr><td>вс 13.12</td><td>День горячего</td><td>Вок в подарок трём комментаторам: «что вы едите, когда замёрзли»</td><td><code>ТЕПЛО</code>, победителям</td></tr>
+      <tr><td>пн 14.12</td><td>Колесо удачи</td><td>Колесо в боте открыто весь день</td><td>в боте</td></tr>
+      <tr><td>вт 15.12</td><td>Угадай ролл по разрезу</td><td>+50 баллов за правильный ответ</td><td>в боте</td></tr>
+      <tr><td>ср 16.12</td><td>Снеговик</td><td>Ролл классический с огурцом к заказу от 1 000 ₽, до 18.12</td><td><code>СНЕГОВИК</code></td></tr>
+      <tr><td>чт 17.12</td><td>Двойные баллы</td><td>Двойные баллы за заказы весь день</td><td>в боте</td></tr>
+      <tr><td>пт 18.12</td><td>Секрет кухни</td><td>История с кухни, +30 баллов за комментарий</td><td>в боте</td></tr>
+      <tr><td>сб 19.12</td><td>Николин день</td><td>+50 баллов всем, кто нажмёт реакцию 🎁</td><td>в боте</td></tr>
+      <tr><td>вс 20.12</td><td>Последний шанс</td><td>Сегодня последний день подарка за предзаказ</td><td><code>ПРЕДЗАКАЗ</code></td></tr>
+      <tr><td>пн 21.12</td><td>Самая длинная ночь</td><td>Бесплатная доставка от 700 ₽ вместо 1 000 ₽, только сегодня</td><td><code>НОЧЬ</code></td></tr>
+      <tr><td>вт 22.12</td><td>Тайный лот</td><td>Мистери-бокс в магазине баллов на один день</td><td><code>СВИТОК</code>, в боте</td></tr>
+      <tr><td>ср 23.12</td><td>Мини-розыгрыш</td><td>3 роллера среди тех, кто ответил на вопрос дня</td><td><code>ЗВЕЗДА</code>, победителям</td></tr>
+      <tr><td>чт 24.12</td><td>Финал</td><td>Сет среди тех, кто отметился во всех 14 окнах</td><td><code>ФИНАЛ</code>, победителю</td></tr>
+    </tbody>
+  </table></div>
+  <p class="foot">Для финала проще всего считать участие по комментариям под каждым окном. Если бот умеет отмечать участников, ещё лучше.</p>
+</section>
+
+<section>
+  <div class="sec-head"><span class="eyebrow">Раз в две недели · призы с Ozon/WB</span><h2>Крупные розыгрыши</h2></div>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Сроки</th><th>Приз (варианты)</th><th>Итоги</th></tr></thead>
+    <tbody>
+      <tr><td>до 5.12</td><td>текущий розыгрыш</td><td>сб 5.12, в День ниндзя</td></tr>
+      <tr><td>5.12–19.12</td><td>что-то для дома к празднику: проектор звёздного неба, гирлянда-штора, настольная игра для семьи</td><td>сб 19.12</td></tr>
+      <tr><td>19.12–25.12</td><td><b>Искусственная ёлка</b>. Розыгрыш короткий, но выигравший успевает поставить ёлку к Новому году</td><td>пт 25.12</td></tr>
+      <tr><td>25.12–8.01</td><td>для каникул: ватрушка-тюбинг или санки</td><td>пт 8.01</td></tr>
+    </tbody>
+  </table></div>
+  <p class="foot">Условия как обычно: подписка на MAX + реакция или комментарий. Анонсируем во всех соцсетях, участвовать можно только в MAX.</p>
+</section>
+
+<section>
+  <div class="sec-head"><span class="eyebrow">Каждую неделю</span><h2>Розыгрыши новинок</h2></div>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Неделя</th><th>Разыгрываем</th><th>Старт → итоги</th><th>Код победителям</th></tr></thead>
+    <tbody>
+      <tr><td>1–6.12</td><td>5 паст разных вкусов</td><td>вт 1 → пт 4</td><td><code>ПАСТАДЕК</code></td></tr>
+      <tr><td>7–13.12</td><td>5 воков: курица, говядина, морепродукты</td><td>пн 7 → пт 11</td><td><code>ВОКДЕК</code></td></tr>
+      <tr><td>14–20.12</td><td>5 роллеров</td><td>пн 14 → пт 18</td><td><code>РОЛЛЕРДЕК</code></td></tr>
+      <tr><td>21–27.12</td><td>микс: 2 пасты + 3 роллера</td><td>пн 21 → чт 24</td><td><code>МИКСДЕК</code></td></tr>
+      <tr><td>28–31.12</td><td>5 воков, подарок можно забрать до 10.01</td><td>пн 28 → ср 30</td><td><code>ВОКНГ</code></td></tr>
+    </tbody>
+  </table></div>
+  <p class="foot">Победителей 5, у каждого кода 5 использований, срок 10 дней (у ВОКНГ до 10.01). В каждом посте: приз идёт подарком к заказу от 200 ₽, доставка или самовывоз. Разыгрываем на всех трёх площадках: MAX (реакция), TG (репост себе в сторис), ВК (подписка + комментарий). Победителей выбираем из всех площадок вместе. Перед стартом сверить новинки на сайте.</p>
+</section>
+
+<section id="vk">
+  <div class="sec-head"><span class="eyebrow">Все площадки</span><h2>Что где публикуем, включая ВКонтакте</h2><p class="muted" style="font-size:13.5px">ВК самая большая аудитория, 16 000. Там анонсируем всё и проводим розыгрыши новинок, а крупные призы и адвент держим в MAX, чтобы люди переходили туда.</p></div>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Событие</th><th>MAX</th><th>ВКонтакте</th><th>Telegram</th><th>Instagram</th></tr></thead>
+    <tbody>
+      <tr><td>Предзаказ</td><td>пост + закреп</td><td>пост + закреп + баннер в обложке</td><td>пост</td><td>пост + сторис</td></tr>
+      <tr><td>День ниндзя, 5.12</td><td>квиз + итоги розыгрыша</td><td>квиз в комментариях</td><td>пост</td><td>сторис</td></tr>
+      <tr><td>Корпоративы</td><td>пост</td><td><b>главная площадка:</b> пост + реклама на Можгу</td><td>—</td><td>—</td></tr>
+      <tr><td>Адвент 11–24.12</td><td><b>каждый день окно</b></td><td>пост и рассылка 11.12, напоминание в среду</td><td>анонс 11.12</td><td>сторис 11.12</td></tr>
+      <tr><td>Розыгрыш новинок</td><td>участие: реакция</td><td>участие: подписка + комментарий</td><td>участие: репост в сторис</td><td>сторис-анонс</td></tr>
+      <tr><td>Крупные призы и ёлка</td><td>участие</td><td>пост и рассылка в день старта, ссылка на MAX</td><td>анонс</td><td>сторис</td></tr>
+      <tr><td>31.12</td><td colspan="4">поздравление и режим работы на каникулы, везде</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <div class="sec-head"><span class="eyebrow">CRM, Goulash · всё по четвергам в 17:00</span><h2>Рассылки по сегментам заново</h2></div>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Дата</th><th>Сегмент</th><th>Код</th><th>Подарок</th><th>Порог</th><th>Срок</th></tr></thead>
+    <tbody>
+      <tr><td>чт 3.12</td><td>VIP (1652) + Ядро (1651)</td><td><code>СВОИ</code></td><td>роллер с курицей + первыми выбирают время на 31-е</td><td>от 1 500 ₽</td><td>до 20.12</td></tr>
+      <tr><td>чт 3.12</td><td>Растущие (1650)</td><td><code>ЗИМНИЙ</code></td><td>паста Карбонара</td><td>от 1 000 ₽</td><td>до 13.12</td></tr>
+      <tr><td>чт 10.12</td><td>Спящие 45–90 (1647)</td><td><code>ГОРЯЧЕЕ</code></td><td>вок с курицей</td><td>от 1 000 ₽</td><td>до 20.12</td></tr>
+      <tr><td>чт 10.12</td><td>Засыпающие (1653)</td><td><code>СНЕЖОК</code></td><td>роллер с курицей</td><td>от 1 000 ₽</td><td>до 17.12</td></tr>
+      <tr><td>чт 17.12</td><td>Потерянные (1654), тестовая часть ~1 000</td><td><code>ЕЛКА</code></td><td>вок с курицей</td><td>от 1 000 ₽</td><td>до 30.12</td></tr>
+      <tr><td>чт 17.12</td><td>Новички (1648) + Разовые (1649)</td><td><code>ЕЩЕРАЗ</code></td><td>роллер с курицей</td><td>от 1 000 ₽</td><td>до 30.12</td></tr>
+    </tbody>
+  </table></div>
+  <p class="foot">Коды без буквы Ё, чтобы не было проблем в Goulash. У каждого сегмента свой код, так отклик считается отдельно. В каждой SMS ссылка на MAX: «там адвент-календарь». После 17.12 SMS не шлём: последняя неделя и так забита. Число гостей в выборках изменилось с августа, перед отправкой проверить.</p>
+</section>
+
+<section id="control">
+  <div class="sec-head"><span class="eyebrow">Для команды</span><h2>Контроль выполнения</h2><p class="muted" style="font-size:13.5px">Кто сделал задачу, ставит галочку. Отметка видна всем, кто открывает страницу, с именем и датой.</p></div>
+  <div class="ctl-top">
+    <div class="ctl-prog"><b id="ctl-count">0 из 0</b><span class="bar"><i id="ctl-bar"></i></span></div>
+    <div class="ctl-filter" id="ctl-filter" role="group" aria-label="Фильтр по площадке"></div>
+  </div>
+  <p class="foot" id="ctl-mode">Загружаю отметки…</p>
+  <div class="tbl-wrap"><table class="ctl">
+    <thead><tr><th>Дата</th><th>Где</th><th>Задача</th><th>Готово</th></tr></thead>
+    <tbody id="ctl-body"></tbody>
+  </table></div>
+</section>
+
+<section id="codes">
+  <div class="sec-head"><span class="eyebrow">Для Goulash</span><h2>Все промокоды декабря</h2></div>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Код</th><th>Что даёт</th><th>Порог</th><th>Действует</th><th>Кто получает</th></tr></thead>
+    <tbody>
+      <tr><td><code>ПРЕДЗАКАЗ</code></td><td>роллер с курицей</td><td>от 1 500 ₽</td><td>1–20.12, заказ на 31.12 или 1.01</td><td>все</td></tr>
+      <tr><td><code>НИНДЗЯ</code></td><td>пицца 25 см</td><td>от 1 500 ₽</td><td>5–7.12</td><td>участники квиза</td></tr>
+      <tr><td><code>ОФИС</code></td><td>пицца 30 см</td><td>от 5 000 ₽</td><td>заказы на 21–30.12</td><td>все</td></tr>
+      <tr><td><code>РОЛЛСРЕДА</code></td><td>ролл классический с курицей</td><td>от 1 200 ₽</td><td>2.12</td><td>все, подарок дня</td></tr>
+      <tr><td><code>ПАСТАПТ</code></td><td>паста Карбонара</td><td>от 1 500 ₽</td><td>4.12</td><td>все, подарок дня</td></tr>
+      <tr><td><code>ВОКВТ</code></td><td>вок с курицей</td><td>от 1 500 ₽</td><td>8.12</td><td>все, подарок дня</td></tr>
+      <tr><td><code>КАЛЬЦОНЕ</code></td><td>Кальцоне Чизбургер</td><td>от 1 500 ₽</td><td>11.12</td><td>все, подарок дня</td></tr>
+      <tr><td><code>РОЛЛЕРВТ</code></td><td>роллер с курицей</td><td>от 1 200 ₽</td><td>15.12</td><td>все, подарок дня</td></tr>
+      <tr><td><code>ПАСТАЧТ</code></td><td>паста Карбонара</td><td>от 1 500 ₽</td><td>17.12</td><td>все, подарок дня</td></tr>
+      <tr><td><code>ПИЦЦАВТ</code></td><td>пицца 25 см</td><td>от 1 800 ₽</td><td>22.12</td><td>все, подарок дня</td></tr>
+      <tr><td><code>ФРЕШ</code></td><td>Сет Фреш</td><td>от 2 500 ₽</td><td>24.12</td><td>все, подарок дня</td></tr>
+      <tr><td><code>ВОКСБ</code></td><td>вок с курицей</td><td>от 1 500 ₽</td><td>26.12</td><td>все, подарок дня</td></tr>
+      <tr><td><code>ПАСТАПН</code></td><td>паста Карбонара</td><td>от 1 500 ₽</td><td>28.12</td><td>все, подарок дня</td></tr>
+      <tr><td><code>ПИЦЦАНГ</code></td><td>пицца 25 см</td><td>от 2 000 ₽</td><td>30.12</td><td>все, подарок дня</td></tr>
+      <tr><td><code>СОУС</code></td><td>соус</td><td>любой заказ</td><td>12.12</td><td>адвент</td></tr>
+      <tr><td><code>ТЕПЛО</code></td><td>вок с курицей</td><td>от 200 ₽</td><td>13–23.12</td><td>3 победителя адвента</td></tr>
+      <tr><td><code>СНЕГОВИК</code></td><td>ролл классический с огурцом</td><td>от 1 000 ₽</td><td>16–18.12</td><td>адвент</td></tr>
+      <tr><td><code>ЗВЕЗДА</code></td><td>роллер с курицей</td><td>от 200 ₽</td><td>23.12–2.01</td><td>3 победителя адвента</td></tr>
+      <tr><td><code>НОЧЬ</code></td><td>бесплатная доставка</td><td>от 700 ₽</td><td>21.12</td><td>адвент</td></tr>
+      <tr><td><code>ФИНАЛ</code></td><td>сет на выбор из списка</td><td>от 200 ₽</td><td>24.12–10.01</td><td>победитель адвента</td></tr>
+      <tr><td><code>ПАСТАДЕК</code></td><td>паста</td><td>от 200 ₽</td><td>4–14.12</td><td>5 победителей</td></tr>
+      <tr><td><code>ВОКДЕК</code></td><td>вок</td><td>от 200 ₽</td><td>11–21.12</td><td>5 победителей</td></tr>
+      <tr><td><code>РОЛЛЕРДЕК</code></td><td>роллер</td><td>от 200 ₽</td><td>18–28.12</td><td>5 победителей</td></tr>
+      <tr><td><code>МИКСДЕК</code></td><td>паста или роллер</td><td>от 200 ₽</td><td>24.12–3.01</td><td>5 победителей</td></tr>
+      <tr><td><code>ВОКНГ</code></td><td>вок</td><td>от 200 ₽</td><td>30.12–10.01</td><td>5 победителей</td></tr>
+      <tr><td><code>СВОИ</code></td><td>роллер с курицей + раньше всех выбор времени</td><td>от 1 500 ₽</td><td>3–20.12</td><td>SMS: VIP, Ядро</td></tr>
+      <tr><td><code>ЗИМНИЙ</code></td><td>паста Карбонара</td><td>от 1 000 ₽</td><td>3–13.12</td><td>SMS: Растущие</td></tr>
+      <tr><td><code>ГОРЯЧЕЕ</code></td><td>вок с курицей</td><td>от 1 000 ₽</td><td>10–20.12</td><td>SMS: Спящие</td></tr>
+      <tr><td><code>СНЕЖОК</code></td><td>роллер с курицей</td><td>от 1 000 ₽</td><td>10–17.12</td><td>SMS: Засыпающие</td></tr>
+      <tr><td><code>ЕЛКА</code></td><td>вок с курицей</td><td>от 1 000 ₽</td><td>17–30.12</td><td>SMS: Потерянные</td></tr>
+      <tr><td><code>ЕЩЕРАЗ</code></td><td>роллер с курицей</td><td>от 1 000 ₽</td><td>17–30.12</td><td>SMS: Новички, Разовые</td></tr>
+    </tbody>
+  </table></div>
+  <p class="foot">Все коды на один раз на номер, без буквы Ё, не суммируются друг с другом, с баллами и Счастливыми часами. Коды розыгрышей и адвента для победителей ограничить числом использований. СВИТОК остаётся кодом бота.</p>
+</section>
+
+<section>
+  <div class="two">
+    <div class="box">
+      <span class="eyebrow">Правила</span>
+      <ul>
+        <li>Один промокод на заказ, с бонусами и Счастливыми часами не суммируется</li>
+        <li>В подарки только позиции с высокой маржой, хиты группы A не ставим</li>
+        <li>Скидок на Сет Огромный и бестселлеры нет</li>
+        <li>24–31.12 акции идут: подарки к заказу 24, 26, 28 и 30.12</li>
+      </ul>
+    </div>
+    <div class="box">
+      <span class="eyebrow">Подготовка</span>
+      <p style="font-size:14px">Задачи подготовки, публикации ВК и рассылки собраны в разделе <a href="#control" style="color:var(--accent)">«Контроль выполнения»</a>, там же отмечаем, что сделано.</p>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<script>
+(function(){
+  const ev={
+    1:[["promo","Старт предзаказов","pre"],["sms","Розыгрыш: 5 паст",""],["vkm","ВК-рассылка",""]],
+    2:[["promo","Подарок: ролл с курицей","gifts"],["vkm","ВК-рассылка",""]],
+    3:[["sms","SMS: VIP, Ядро, Растущие",""]],
+    4:[["hol","Закажи подарок Деду Морозу",""],["sms","Итоги: пасты",""],["promo","Подарок: паста","gifts"],["vkm","ВК-рассылка",""]],
+    5:[["hol","День ниндзя",""],["promo","Пицца от 1500 + квиз","ninja"],["max","Итоги крупного → старт нового",""],["vkm","ВК-рассылка: + розыгрыш в MAX",""]],
+    7:[["sms","Розыгрыш: 5 воков",""],["promo","Анонс: корпоративы","corp"]],
+    8:[["promo","Подарок: вок","gifts"],["vkm","ВК-рассылка",""]],
+    10:[["sms","SMS: Спящие, Засыпающие",""]],
+    11:[["max","Адвент: старт",""],["sms","Итоги: воки",""],["promo","Подарок: кальцоне","gifts"],["promo","Напоминание: предзаказ","pre"],["vkm","ВК-рассылка: + старт адвента",""]],
+    12:[["max","Адвент 2",""]],13:[["max","Адвент: горячее",""]],
+    14:[["max","Адвент: колесо",""],["sms","Розыгрыш: 5 роллеров",""]],
+    15:[["max","Адвент 5",""],["promo","Подарок: роллер","gifts"],["vkm","ВК-рассылка",""]],
+    16:[["max","Адвент 6",""]],
+    17:[["max","Адвент: двойные баллы",""],["sms","SMS: Потерянные, Новички",""],["promo","Подарок: паста","gifts"],["vkm","ВК-рассылка",""]],
+    18:[["max","Адвент 8",""],["sms","Итоги: роллеры",""],["promo","Предзаказ: подарок сгорает 20-го","pre"],["vkm","ВК-рассылка",""]],
+    19:[["hol","Николин день",""],["max","Адвент 9",""],["max","Итоги крупного → старт ёлки",""],["promo","Пост: кидс бокс","kids"],["vkm","ВК-рассылка: розыгрыш ёлки в MAX",""]],
+    20:[["max","Адвент 10",""],["promo","Последний день подарка","pre"]],
+    21:[["max","Адвент: длинная ночь",""],["sms","Розыгрыш: микс",""]],
+    22:[["max","Адвент 12",""],["promo","Подарок: пицца 25 см","gifts"],["vkm","ВК-рассылка",""]],
+    23:[["max","Адвент 13",""]],
+    24:[["max","Адвент: финал",""],["sms","Итоги: микс",""],["promo","Подарок: Сет Фреш","gifts"],["vkm","ВК-рассылка",""]],
+    25:[["max","Итоги: ёлка",""],["max","Старт: тюбинг до 8.01",""],["vkm","ВК-рассылка: розыгрыш в MAX",""]],
+    26:[["promo","Подарок: вок","gifts"],["vkm","ВК-рассылка",""]],
+    28:[["sms","Розыгрыш: 5 воков",""],["promo","Последние слоты","pre"],["promo","Подарок: паста","gifts"],["vkm","ВК-рассылка",""]],
+    30:[["sms","Итоги: воки",""],["promo","Подарок: пицца 25 см","gifts"],["vkm","ВК-рассылка",""]],
+    31:[["hol","Новый год, выходной",""],["promo","Предзаказы, режим работы","pre"],["vkm","ВК-рассылка",""]]
+  };
+  const cal=document.getElementById("cal");
+  ["Пн","Вт","Ср","Чт","Пт","Сб","Вс"].forEach(d=>{const e=document.createElement("div");e.className="dow";e.textContent=d;cal.appendChild(e);});
+  // 1 декабря 2026 — вторник
+  {const e=document.createElement("div");e.className="day off";cal.appendChild(e);}
+  for(let d=1;d<=31;d++){
+    const col=(1+d-1)%7,cell=document.createElement("div");
+    cell.className="day"+(col>=5||d===31?" we":"");
+    const n=document.createElement("span");n.className="num";n.textContent=d;cell.appendChild(n);
+    (ev[d]||[]).forEach(([t,txt,id])=>{const c=document.createElement(id?"a":"span");c.className="chip c-"+t;c.textContent=txt;if(id)c.href="#"+id;cell.appendChild(c);});
+    cal.appendChild(cell);
+  }
+  for(let i=0;i<3;i++){const e=document.createElement("div");e.className="day off";cal.appendChild(e);}
+
+})();
+</script>
+<style>.cbtn{font:inherit;font-size:12.5px;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:99px;padding:3px 10px;cursor:pointer;justify-self:start}
+.cbtn:hover,.cbtn:focus-visible{color:var(--accent);border-color:var(--accent)}</style>
+<script>
+(async function(){
+  let c=null; try{ c=await window.claude?.use?.("comments"); }catch(e){}
+  if(!c) return;
+  document.querySelectorAll("section .sec-head, article.card").forEach(t=>{
+    const host=t.matches("article")?t:t.closest("section");
+    const b=document.createElement("button"); b.type="button"; b.className="cbtn"; b.textContent="Комментировать";
+    b.addEventListener("click",async()=>{ try{ await c.openComposer({element:host}); }catch(e){} });
+    t.appendChild(b);
+  });
+})();
+</script>
+<style>
+.ctl-top{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between}
+.ctl-prog{display:flex;align-items:center;gap:10px;min-width:220px}
+.ctl-prog .bar{display:block;width:180px;max-width:40vw;height:10px;border-radius:99px;background:var(--surface2);overflow:hidden}
+.ctl-prog .bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+.ctl-filter{display:flex;flex-wrap:wrap;gap:6px}
+.ctl-filter button{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:99px;padding:4px 12px;cursor:pointer}
+.ctl-filter button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+table.ctl td{vertical-align:middle}
+table.ctl tr.done td:nth-child(3){color:var(--muted);text-decoration:line-through}
+.ctl-cell{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.ctl-cell input{width:18px;height:18px;accent-color:var(--accent);cursor:pointer}
+.ctl-who{font-size:12px;color:var(--muted)}
+.ch{font-size:11.5px;font-weight:700;border-radius:99px;padding:2px 8px;white-space:nowrap}
+.ch-vk{background:var(--sms-soft);color:var(--sms)}
+.ch-sms{background:var(--promo-soft);color:var(--promo)}
+.ch-prep{background:var(--accent-soft);color:var(--accent)}
+</style>
+<script>
+(function(){
+  const T=[
+   ["prep1","до 1.12","prep","Решить с руководителем режим 31.12 и 1.01, лимит заказов на час"],
+   ["prep2","до 1.12","prep","Завести в Goulash все 31 промокод"],
+   ["prep3","до 1.12","prep","Баннер «Предзаказ на Новый год» на сайт и в приложение"],
+   ["prep4","до 4.12","prep","Заказать приз на 5–19.12 и ёлку"],
+   ["prep5","до 5.12","prep","Бот: двойные баллы 5.12 и 17.12, колесо 14.12, лот СВИТОК 22.12"],
+   ["prep6","до 11.12","prep","Подготовить 14 карточек адвента"],
+   ["vk01","1.12","vk","Пост «Предзаказ на Новый год» + закреп + обложка группы"],
+   ["vkr01","1.12","vk","Рассылка ВК: открыт предзаказ, код ПРЕДЗАКАЗ"],
+   ["vk02","1.12","vk","Пост-розыгрыш: 5 паст"],
+   ["sms1","3.12","sms","SMS VIP + Ядро, код СВОИ"],
+   ["sms2","3.12","sms","SMS Растущие, код ЗИМНИЙ"],
+   ["vk03","4.12","vk","Итоги розыгрыша паст"],
+   ["vk04","5.12","vk","Пост «День ниндзя» + квиз в комментариях"],
+   ["vkr02","5.12","vk","Рассылка ВК: День ниндзя, код НИНДЗЯ + старт нового розыгрыша в MAX, ссылка"],
+   ["gl5","5.12","sms","Рассылка Goulash: День ниндзя, код НИНДЗЯ"],
+   ["vk05","5.12","vk","Анонс крупного розыгрыша со ссылкой на MAX"],
+   ["vk06","7.12","vk","Пост «Корпоратив без готовки», код ОФИС + реклама на Можгу"],
+   ["vk07","7.12","vk","Пост-розыгрыш: 5 воков"],
+   ["vk08","11.12","vk","Пост: старт адвент-календаря в MAX"],
+   ["vkr03","11.12","vk","Рассылка ВК: стартовал адвент-календарь в MAX, ссылка"],
+   ["vk09","11.12","vk","Напоминание о предзаказе"],
+   ["sms3","10.12","sms","SMS Спящие, код ГОРЯЧЕЕ"],
+   ["sms4","10.12","sms","SMS Засыпающие, код СНЕЖОК"],
+   ["vk10","11.12","vk","Итоги розыгрыша воков"],
+   ["vk11","14.12","vk","Пост-розыгрыш: 5 роллеров"],
+   ["vk12","16.12","vk","Напоминание про адвент в MAX"],
+   ["sms5","17.12","sms","SMS Потерянные (тестовая часть), код ЕЛКА"],
+   ["sms6","17.12","sms","SMS Новички + Разовые, код ЕЩЕРАЗ"],
+   ["vk13","18.12","vk","Итоги роллеров + «подарок за предзаказ до 20-го»"],
+   ["vkr04","18.12","vk","Рассылка ВК: последние дни подарка за предзаказ"],
+   ["vk14","19.12","vk","Пост: розыгрыш ёлки в MAX + пост про кидс бокс"],
+   ["vkr07","19.12","vk","Рассылка ВК: стартовал розыгрыш ёлки в MAX, ссылка"],
+   ["vk15","21.12","vk","Пост-розыгрыш: микс 2 пасты + 3 роллера"],
+   ["vk16","24.12","vk","Итоги розыгрыша микс"],
+   ["vk17","25.12","vk","Итоги ёлки + анонс розыгрыша тюбинга"],
+   ["vkr08","25.12","vk","Рассылка ВК: стартовал розыгрыш тюбинга в MAX, ссылка"],
+   ["vk18","28.12","vk","Пост-розыгрыш: 5 воков + «последние слоты на 31-е»"],
+   ["vk19","30.12","vk","Итоги розыгрыша воков"],
+   ["vk20","31.12","vk","Поздравление + режим работы на каникулы"],
+   ["vkr06","31.12","vk","Рассылка ВК: поздравление и режим работы"]
+  ];
+const G=[[2, "ролл классический с курицей, от 1 200 ₽, код РОЛЛСРЕДА"], [4, "паста Карбонара, от 1 500 ₽, код ПАСТАПТ"], [8, "вок с курицей, от 1 500 ₽, код ВОКВТ"], [11, "Кальцоне Чизбургер, от 1 500 ₽, код КАЛЬЦОНЕ"], [15, "роллер с курицей, от 1 200 ₽, код РОЛЛЕРВТ"], [17, "паста Карбонара, от 1 500 ₽, код ПАСТАЧТ"], [22, "пицца 25 см, от 1 800 ₽, код ПИЦЦАВТ"], [24, "Сет Фреш, от 2 500 ₽, код ФРЕШ"], [26, "вок с курицей, от 1 500 ₽, код ВОКСБ"], [28, "паста Карбонара, от 1 500 ₽, код ПАСТАПН + последние слоты на 31-е"], [30, "пицца 25 см, от 2 000 ₽, код ПИЦЦАНГ"]];
+  G.forEach(([d,t])=>{T.push(["gl"+d,d+".12","sms","Рассылка Goulash 15:00: подарок дня, "+t]);T.push(["vkm"+d,d+".12","vk","Рассылка ВК 15:00: подарок дня, "+t]);T.push(["vkp"+d,d+".12","vk","Пост: подарок дня, "+t]);});
+  const dn=x=>{const m=String(x).match(/(\d+)\.12/);return m?(String(x).startsWith("до")?0:+m[1]):0;};
+  T.sort((a,b)=>dn(a[1])-dn(b[1]));
+  const LBL={vk:["ВК","ch-vk"],sms:["Goulash","ch-sms"],prep:["Подготовка","ch-prep"]};
+  const body=document.getElementById("ctl-body"), mode=document.getElementById("ctl-mode");
+  let state={}, filter="all", user=null, db=null, names={};
+  const fmt=t=>{try{return new Date(t).toLocaleString("ru-RU",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});}catch(e){return "";}};
+  function render(){
+    body.textContent="";
+    let done=0;
+    T.forEach(([id,date,ch,txt])=>{
+      const st=state[id]; if(st&&st.done) done++;
+      if(filter!=="all"&&filter!==ch) return;
+      const tr=document.createElement("tr"); if(st&&st.done) tr.className="done";
+      const td1=document.createElement("td"); td1.textContent=date;
+      const td2=document.createElement("td"); const sp=document.createElement("span"); sp.className="ch "+LBL[ch][1]; sp.textContent=LBL[ch][0]; td2.appendChild(sp);
+      const td3=document.createElement("td"); td3.textContent=txt;
+      const td4=document.createElement("td"); const cell=document.createElement("label"); cell.className="ctl-cell";
+      const cb=document.createElement("input"); cb.type="checkbox"; cb.id="t-"+id; cb.checked=!!(st&&st.done);
+      cb.setAttribute("aria-label","Готово: "+txt);
+      cb.addEventListener("change",()=>toggle(id,cb.checked,cb));
+      cell.appendChild(cb);
+      const who=document.createElement("span"); who.className="ctl-who";
+      if(st&&st.done){ const nm=(st.by&&names[st.by])||""; who.textContent=(nm?nm+", ":"")+(st.at?fmt(st.at):""); }
+      cell.appendChild(who); td4.appendChild(cell);
+      tr.append(td1,td2,td3,td4); body.appendChild(tr);
+    });
+    document.getElementById("ctl-count").textContent="Сделано "+done+" из "+T.length;
+    document.getElementById("ctl-bar").style.width=(T.length?done/T.length*100:0)+"%";
+  }
+  const fl=document.getElementById("ctl-filter");
+  [["all","Все"],["vk","ВК"],["sms","Goulash"],["prep","Подготовка"]].forEach(([k,t])=>{
+    const b=document.createElement("button"); b.type="button"; b.textContent=t; b.setAttribute("aria-pressed",k===filter?"true":"false");
+    b.addEventListener("click",()=>{filter=k; fl.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false")); render();});
+    fl.appendChild(b);
+  });
+  function loadLocal(){ try{ state=JSON.parse(localStorage.getItem("nindek-ctl")||"{}")||{}; }catch(e){ state={}; } }
+  function saveLocal(){ try{ localStorage.setItem("nindek-ctl",JSON.stringify(state)); }catch(e){} }
+  async function resolveNames(){
+    if(!user) return;
+    const ids=[...new Set(Object.values(state).map(s=>s&&s.by).filter(Boolean))];
+    if(!ids.length) return;
+    try{ const ps=await user.profiles(ids); ids.forEach(i=>{ names[i]=(ps[i]&&ps[i].name)||"Коллега"; }); }catch(e){}
+    render();
+  }
+  async function toggle(id,val,cb){
+    if(!db){ state[id]=val?{done:true,at:Date.now()}:{done:false}; saveLocal(); render(); return; }
+    let me=null; try{ me=user?await user.id():null; }catch(e){}
+    const prev=state[id];
+    state[id]=val?{done:true,by:me,at:Date.now()}:{done:false}; render();
+    try{ await db.collection("checks").doc(id).set(val?{done:true,by:me,at:Date.now()}:{done:false,by:me,at:Date.now()}); }
+    catch(e){ state[id]=prev; render(); mode.textContent="Не получилось сохранить отметку. Похоже, у вас доступ только на просмотр: попросите владельца дать доступ на редактирование."; }
+  }
+  loadLocal(); render();
+  (async()=>{
+    try{ db=await window.claude?.use?.("db"); }catch(e){ db=null; }
+    try{ user=await window.claude?.use?.("user"); }catch(e){ user=null; }
+    if(!db){ mode.textContent="Здесь отметки сохраняются только в вашем браузере. Общие отметки для команды работают на странице в Claude."; return; }
+    mode.textContent="Загружаю отметки…";
+    const timer=setTimeout(()=>{ mode.textContent="Отметки пока не загрузились. Попробуйте обновить страницу."; },10000);
+    db.collection("checks").onSnapshot(snap=>{
+      clearTimeout(timer);
+      state={}; snap.docs.forEach(d=>{ if(d.exists) state[d.id]=d.data(); });
+      mode.textContent="Отметки общие: их видят все, кто открывает эту страницу.";
+      render(); resolveNames();
+    },()=>{ clearTimeout(timer); mode.textContent="Отметки сейчас недоступны."; });
+  })();
+})();
+</script>
+
+</body>
+</html>
