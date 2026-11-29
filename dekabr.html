@@ -122,7 +122,11 @@ tfoot td{font-weight:700}
 
 <style>.c-plan{background:var(--accent-soft);color:var(--accent)}.c-vkm{background:var(--surface2);color:var(--ink);border:1px solid var(--line)}
 .c-max{background:var(--raffle-soft);color:var(--raffle);font-weight:700}</style>
-<div class="wrap">
+<nav class="tabs" role="tablist" aria-label="Разделы">
+  <button type="button" role="tab" id="tb-plan" aria-selected="true" aria-controls="tab-plan">План на декабрь</button>
+  <button type="button" role="tab" id="tb-vk" aria-selected="false" aria-controls="tab-vk">ВКонтакте: посты и рассылки</button>
+</nav>
+<div class="wrap" id="tab-plan" role="tabpanel" aria-labelledby="tb-plan">
 
 <header>
   <span class="eyebrow">Ниндзя · Можга · декабрь 2026</span>
@@ -174,7 +178,7 @@ tfoot td{font-weight:700}
     <span><i style="background:var(--promo)"></i>Акция / предзаказ</span>
     <span><i style="background:var(--sms)"></i>SMS / розыгрыш новинок</span>
     <span><i style="background:var(--hol)"></i>Дата</span>
-    <span><i style="background:var(--ink)"></i>Рассылка ВК</span>
+    <span><i style="background:var(--ink)"></i>ВК: пост и рассылка</span>
   </div>
   <div class="cal-scroll"><div class="cal" id="cal"></div></div>
 </section>
@@ -305,15 +309,15 @@ tfoot td{font-weight:700}
 </section>
 
 <section id="vk">
-  <div class="sec-head"><span class="eyebrow">Все площадки</span><h2>Что где публикуем, включая ВКонтакте</h2><p class="muted" style="font-size:13.5px">ВК самая большая аудитория, 16 000. Там анонсируем всё и проводим розыгрыши новинок, а крупные призы и адвент держим в MAX, чтобы люди переходили туда.</p></div>
+  <div class="sec-head"><span class="eyebrow">Все площадки</span><h2>Что где публикуем, включая ВКонтакте</h2><p class="muted" style="font-size:13.5px">ВК самая большая аудитория, 16 000. Там анонсируем всё и проводим розыгрыши новинок, а крупные призы и адвент держим в MAX, чтобы люди переходили туда. Готовые тексты всех постов и рассылок ВК на вкладке <a href="#vktab" style="color:var(--accent)">«ВКонтакте»</a>.</p></div>
   <div class="tbl-wrap"><table>
     <thead><tr><th>Событие</th><th>MAX</th><th>ВКонтакте</th><th>Telegram</th><th>Instagram</th></tr></thead>
     <tbody>
       <tr><td>Предзаказ</td><td>пост + закреп</td><td>пост + закреп + баннер в обложке</td><td>пост</td><td>пост + сторис</td></tr>
-      <tr><td>День ниндзя, 5.12</td><td>квиз + итоги розыгрыша</td><td>квиз в комментариях</td><td>пост</td><td>сторис</td></tr>
+      <tr><td>День ниндзя, 5.12</td><td>квиз + итоги розыгрыша</td><td>пост с квизом в комментариях</td><td>пост</td><td>сторис</td></tr>
       <tr><td>Корпоративы</td><td>пост</td><td><b>главная площадка:</b> пост + реклама на Можгу</td><td>—</td><td>—</td></tr>
-      <tr><td>Адвент 11–24.12</td><td><b>каждый день окно</b></td><td>пост и рассылка 11.12, напоминание в среду</td><td>анонс 11.12</td><td>сторис 11.12</td></tr>
-      <tr><td>Розыгрыш новинок</td><td>участие: реакция</td><td>участие: подписка + комментарий</td><td>участие: репост в сторис</td><td>сторис-анонс</td></tr>
+      <tr><td>Адвент 11–24.12</td><td><b>каждый день окно</b></td><td>пост и рассылка 11.12, пост-напоминание в среду</td><td>анонс 11.12</td><td>сторис 11.12</td></tr>
+      <tr><td>Розыгрыш новинок</td><td>участие: реакция</td><td>пост, участие: подписка + комментарий</td><td>участие: репост в сторис</td><td>сторис-анонс</td></tr>
       <tr><td>Крупные призы и ёлка</td><td>участие</td><td>пост и рассылка в день старта, ссылка на MAX</td><td>анонс</td><td>сторис</td></tr>
       <tr><td>31.12</td><td colspan="4">поздравление и режим работы на каникулы, везде</td></tr>
     </tbody>
@@ -337,11 +341,12 @@ tfoot td{font-weight:700}
 </section>
 
 <section id="control">
-  <div class="sec-head"><span class="eyebrow">Для команды</span><h2>Контроль выполнения</h2><p class="muted" style="font-size:13.5px">Кто сделал задачу, ставит галочку. Отметка видна всем, кто открывает страницу, с именем и датой.</p></div>
+  <div class="sec-head"><span class="eyebrow">Для команды</span><h2>Контроль выполнения</h2><p class="muted" style="font-size:13.5px">Подготовка и рассылки Goulash. Задачи ВК вынесены на <a href="#vktab" style="color:var(--accent)">отдельную вкладку «ВКонтакте»</a>. Кто сделал задачу, ставит галочку. Отметка видна всем, кто открывает страницу, с именем и датой.</p></div>
   <div class="ctl-top">
     <div class="ctl-prog"><b id="ctl-count">0 из 0</b><span class="bar"><i id="ctl-bar"></i></span></div>
     <div class="ctl-filter" id="ctl-filter" role="group" aria-label="Фильтр по площадке"></div>
   </div>
+  <div><label class="ctl-name" hidden>Ваше имя для отметок <input type="text" class="nm-in" id="nm1" maxlength="40" placeholder="например, Аня"></label></div>
   <p class="foot" id="ctl-mode">Загружаю отметки…</p>
   <div class="tbl-wrap"><table class="ctl">
     <thead><tr><th>Дата</th><th>Где</th><th>Задача</th><th>Готово</th></tr></thead>
@@ -408,12 +413,27 @@ tfoot td{font-weight:700}
     </div>
     <div class="box">
       <span class="eyebrow">Подготовка</span>
-      <p style="font-size:14px">Задачи подготовки, публикации ВК и рассылки собраны в разделе <a href="#control" style="color:var(--accent)">«Контроль выполнения»</a>, там же отмечаем, что сделано.</p>
+      <p style="font-size:14px">Посты и рассылки ВК с готовыми текстами на вкладке <a href="#vktab" style="color:var(--accent)">«ВКонтакте»</a>. Подготовка и рассылки Goulash в <a href="#control" style="color:var(--accent)">«Контроле выполнения»</a>. Там же отмечаем, что сделано.</p>
     </div>
   </div>
 </section>
 
 </div>
+<div class="wrap" id="tab-vk" role="tabpanel" aria-labelledby="tb-vk" hidden>
+  <header>
+    <span class="eyebrow">Для того, кто ведёт ВК</span>
+    <h1>ВКонтакте: декабрь</h1>
+    <p class="muted" style="max-width:70ch">Все посты и рассылки по датам, тексты готовы. Нажмите «Скопировать», вставьте во ВК, после публикации поставьте галочку «Готово». Отметки общие: их видят все, кто открывает страницу. В квадратных скобках то, что нужно вписать перед публикацией. Рассылки подарков дня отправлять в 15:00.</p>
+    <div class="ctl-top">
+      <div class="ctl-prog"><b id="vk-count">0 из 0</b><span class="bar"><i id="vk-bar"></i></span></div>
+      <div class="ctl-filter" id="vk-filter" role="group" aria-label="Фильтр"></div>
+    </div>
+  </header>
+  <div><label class="ctl-name" hidden>Ваше имя для отметок <input type="text" class="nm-in" id="nm2" maxlength="40" placeholder="например, Аня"></label></div>
+  <p class="foot" id="vk-mode"></p>
+  <div class="list" id="vk-list"></div>
+
+
 
 <script>
 (function(){
@@ -445,6 +465,7 @@ tfoot td{font-weight:700}
     30:[["sms","Итоги: завтраки",""],["promo","Подарок: Крэнг 25","gifts"],["vkm","ВК-рассылка",""]],
     31:[["hol","Новый год, выходной",""],["promo","Предзаказы, режим работы","pre"],["vkm","ВК-рассылка",""]]
   };
+  [1,2,4,5,7,8,11,14,15,16,17,18,19,21,22,24,25,26,28,30,31].forEach(d=>{(ev[d]=ev[d]||[]).push(["vkm","ВК-пост",""]);});
   const cal=document.getElementById("cal");
   ["Пн","Вт","Ср","Чт","Пт","Сб","Вс"].forEach(d=>{const e=document.createElement("div");e.className="dow";e.textContent=d;cal.appendChild(e);});
   // 1 декабря 2026 — вторник
@@ -489,6 +510,7 @@ table.ctl tr.done td:nth-child(3){color:var(--muted);text-decoration:line-throug
 .ctl-who{font-size:12px;color:var(--muted)}
 .ch{font-size:11.5px;font-weight:700;border-radius:99px;padding:2px 8px;white-space:nowrap}
 .ch-vk{background:var(--sms-soft);color:var(--sms)}
+.ch-vkr{background:var(--raffle-soft);color:var(--raffle)}
 .ch-sms{background:var(--promo-soft);color:var(--promo)}
 .ch-prep{background:var(--accent-soft);color:var(--accent)}
 </style>
@@ -506,34 +528,34 @@ table.ctl tr.done td:nth-child(3){color:var(--muted);text-decoration:line-throug
    ["vk02","1.12","vk","Пост-розыгрыш: 5 паст + сет недели Вайб"],
    ["sms1","3.12","sms","SMS VIP + Ядро, код СВОИ"],
    ["sms2","3.12","sms","SMS Растущие, код ЗИМНИЙ"],
-   ["vk03","4.12","vk","Итоги розыгрыша паст"],
+   ["vk03","4.12","vk","Пост: итоги розыгрыша паст"],
    ["vk04","5.12","vk","Пост «День ниндзя» + квиз в комментариях"],
    ["vkr02","5.12","vk","Рассылка ВК: День ниндзя, код НИНДЗЯ + старт нового розыгрыша в MAX, ссылка"],
    ["gl5","5.12","sms","Рассылка Goulash: День ниндзя, код НИНДЗЯ"],
-   ["vk05","5.12","vk","Анонс крупного розыгрыша со ссылкой на MAX"],
+   ["vk05","5.12","vk","Пост: анонс крупного розыгрыша со ссылкой на MAX"],
    ["vk06","7.12","vk","Пост «Корпоратив без готовки», код ОФИС + реклама на Можгу"],
    ["vk07","7.12","vk","Пост-розыгрыш: 3 вока + 2 риса с креветками, сет недели Симба"],
    ["vk08","11.12","vk","Пост: старт адвент-календаря в MAX"],
    ["vkr03","11.12","vk","Рассылка ВК: стартовал адвент-календарь в MAX, ссылка"],
-   ["vk09","11.12","vk","Напоминание о предзаказе"],
+   ["vk09","11.12","vk","Пост: напоминание о предзаказе"],
    ["sms3","10.12","sms","SMS Спящие, код ГОРЯЧЕЕ"],
    ["sms4","10.12","sms","SMS Засыпающие, код СНЕЖОК"],
-   ["vk10","11.12","vk","Итоги розыгрыша воков"],
+   ["vk10","11.12","vk","Пост: итоги розыгрыша воков"],
    ["vk11","14.12","vk","Пост-розыгрыш: 5 роллеров + сет недели Любимый"],
-   ["vk12","16.12","vk","Напоминание про адвент в MAX"],
+   ["vk12","16.12","vk","Пост: напоминание про адвент в MAX"],
    ["sms5","17.12","sms","SMS Потерянные (тестовая часть), код ЕЛКА"],
    ["sms6","17.12","sms","SMS Новички + Разовые, код ЕЩЕРАЗ"],
-   ["vk13","18.12","vk","Итоги роллеров + «подарок за предзаказ до 20-го»"],
+   ["vk13","18.12","vk","Пост: итоги роллеров + «подарок за предзаказ до 20-го»"],
    ["vkr04","18.12","vk","Рассылка ВК: последние дни подарка за предзаказ"],
    ["vk14","19.12","vk","Пост: розыгрыш ёлки в MAX + пост про кидс бокс"],
    ["vkr07","19.12","vk","Рассылка ВК: стартовал розыгрыш ёлки в MAX, ссылка"],
    ["vk15","21.12","vk","Пост-розыгрыш: 5 фри-паст + сет недели Хит New"],
-   ["vk16","24.12","vk","Итоги розыгрыша фри-паст"],
-   ["vk17","25.12","vk","Итоги ёлки + анонс розыгрыша тюбинга"],
+   ["vk16","24.12","vk","Пост: итоги розыгрыша фри-паст"],
+   ["vk17","25.12","vk","Пост: итоги ёлки + анонс розыгрыша тюбинга"],
    ["vkr08","25.12","vk","Рассылка ВК: стартовал розыгрыш тюбинга в MAX, ссылка"],
    ["vk18","28.12","vk","Пост-розыгрыш: завтрак 1 января + комбо На двоих, «последние слоты на 31-е»"],
-   ["vk19","30.12","vk","Итоги розыгрыша завтраков"],
-   ["vk20","31.12","vk","Поздравление + режим работы на каникулы"],
+   ["vk19","30.12","vk","Пост: итоги розыгрыша завтраков"],
+   ["vk20","31.12","vk","Пост: поздравление + режим работы на каникулы"],
    ["vkr06","31.12","vk","Рассылка ВК: поздравление и режим работы"]
   ];
 const G=[[2, "ролл классический с курицей, от 1 200 ₽, код РОЛЛСРЕДА"], [4, "картофель дольки к пицце, заказ с пиццей от 1 500 ₽, код ДОЛЬКИ"], [8, "ролл «Запечённая с курицей», от 1 200 ₽, код ТЕПЛЫЙРОЛЛ"], [11, "Кальцоне Цезарь к пицце, заказ с пиццей от 1 500 ₽, код КАЛЬЦОНЕ"], [15, "лимонад Арбуз, от 1 200 ₽, код ЛИМОНАД"], [17, "онигири с крабом горячий к сету, заказ с сетом, код КРАБ"], [22, "пицца Сырная 25 см, от 1 800 ₽, код ПИЦЦАВТ"], [24, "Сет Фреш, от 2 500 ₽, код ФРЕШ"], [26, "2 пончика, клубнично-шоколадные, от 1 200 ₽, код ПОНЧИК"], [28, "ролл классический с огурцом + лимонад Арбуз, от 1 500 ₽, код ДУЭТ + последние слоты на 31-е"], [30, "пицца Крэнг 25 см, от 2 000 ₽, код ПИЦЦАНГ"]];
@@ -542,12 +564,20 @@ const G=[[2, "ролл классический с курицей, от 1 200 �
   T.sort((a,b)=>dn(a[1])-dn(b[1]));
   const LBL={vk:["ВК","ch-vk"],sms:["Goulash","ch-sms"],prep:["Подготовка","ch-prep"]};
   const body=document.getElementById("ctl-body"), mode=document.getElementById("ctl-mode");
-  let state={}, filter="all", user=null, db=null, names={};
+  const SHEET_URL="https://script.google.com/macros/s/AKfycbyYsg2rI9DA-G_VU4IM5_ox19Jw0PNlZMKjkQlPNVz4Q0rIM91Stnd9sElojHDFghQ/exec";
+  const SITE_URL="https://lfilippova2908.github.io/ninja-plany/dekabr.html";
+  let state={}, filter="all", user=null, db=null, names={}, sheet=false, readonly=false;
+  const myName=()=>{ try{ return (localStorage.getItem("nindek-name")||"").trim(); }catch(e){ return ""; } };
+  function setMode(t){ mode.textContent=t; const vm=document.getElementById("vk-mode"); if(vm) vm.textContent=t; }
+  function initNames(){ document.querySelectorAll(".ctl-name").forEach(l=>l.hidden=false); document.querySelectorAll(".nm-in").forEach(inp=>{ inp.value=myName(); inp.addEventListener("input",()=>{ try{ localStorage.setItem("nindek-name",inp.value.trim()); }catch(e){} document.querySelectorAll(".nm-in").forEach(o=>{ if(o!==inp) o.value=inp.value; }); }); }); }
+  function fromSheet(j){ state={}; names={}; Object.keys(j||{}).forEach(k=>{ const v=j[k]; state[k]={done:!!v.done,by:v.by||"",at:v.at||0}; if(v.by) names[v.by]=v.by; }); render(); }
+  async function sheetLoad(){ const r=await fetch(SHEET_URL+"?action=list",{redirect:"follow"}); if(!r.ok) throw new Error("http"); fromSheet(await r.json()); }
   const fmt=t=>{try{return new Date(t).toLocaleString("ru-RU",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});}catch(e){return "";}};
   function render(){
     body.textContent="";
     let done=0;
-    T.forEach(([id,date,ch,txt])=>{
+    const TG=T.filter(t=>t[2]!=="vk");
+    TG.forEach(([id,date,ch,txt])=>{
       const st=state[id]; if(st&&st.done) done++;
       if(filter!=="all"&&filter!==ch) return;
       const tr=document.createElement("tr"); if(st&&st.done) tr.className="done";
@@ -564,11 +594,38 @@ const G=[[2, "ролл классический с курицей, от 1 200 �
       cell.appendChild(who); td4.appendChild(cell);
       tr.append(td1,td2,td3,td4); body.appendChild(tr);
     });
-    document.getElementById("ctl-count").textContent="Сделано "+done+" из "+T.length;
-    document.getElementById("ctl-bar").style.width=(T.length?done/T.length*100:0)+"%";
+    document.getElementById("ctl-count").textContent="Сделано "+done+" из "+TG.length;
+    document.getElementById("ctl-bar").style.width=(TG.length?done/TG.length*100:0)+"%";
+    renderVK();
+    try{document.dispatchEvent(new CustomEvent("ctl",{detail:{state,names}}));}catch(e){}
+  }
+  function renderVK(){
+    const vb=document.getElementById("vk-body"); if(!vb) return;
+    vb.textContent="";
+    const TV=T.filter(t=>t[2]==="vk"); let done=0;
+    const typ=t=>/^Рассылка ВК 15:00/.test(t)?"Рассылка, 15:00":/^Рассылка/.test(t)?"Рассылка":"Пост";
+    const clean=t=>t.replace(/^Рассылка ВК 15:00:\s*/,"").replace(/^Рассылка ВК:\s*/,"").replace(/^Пост-розыгрыш:\s*/,"розыгрыш: ").replace(/^Пост:\s*/,"").replace(/^Пост\s+/,"").replace(/^./,c=>c.toUpperCase());
+    TV.forEach(([id,date,ch,txt])=>{
+      const st=state[id]; if(st&&st.done) done++;
+      const tr=document.createElement("tr"); if(st&&st.done) tr.className="done";
+      const td1=document.createElement("td"); td1.textContent=date;
+      const td2=document.createElement("td"); const sp=document.createElement("span"); const ty=typ(txt); sp.className="ch "+(ty==="Пост"?"ch-vk":"ch-vkr"); sp.textContent=ty; td2.appendChild(sp);
+      const td3=document.createElement("td"); td3.textContent=clean(txt);
+      const td4=document.createElement("td"); const cell=document.createElement("label"); cell.className="ctl-cell";
+      const cb=document.createElement("input"); cb.type="checkbox"; cb.id="v-"+id; cb.checked=!!(st&&st.done);
+      cb.setAttribute("aria-label","Готово: "+txt);
+      cb.addEventListener("change",()=>toggle(id,cb.checked,cb));
+      cell.appendChild(cb);
+      const who=document.createElement("span"); who.className="ctl-who";
+      if(st&&st.done){ const nm=(st.by&&names[st.by])||""; who.textContent=(nm?nm+", ":"")+(st.at?fmt(st.at):""); }
+      cell.appendChild(who); td4.appendChild(cell);
+      tr.append(td1,td2,td3,td4); vb.appendChild(tr);
+    });
+    document.getElementById("vk-count").textContent="Сделано "+done+" из "+TV.length;
+    document.getElementById("vk-bar").style.width=(TV.length?done/TV.length*100:0)+"%";
   }
   const fl=document.getElementById("ctl-filter");
-  [["all","Все"],["vk","ВК"],["sms","Goulash"],["prep","Подготовка"]].forEach(([k,t])=>{
+  [["all","Все"],["sms","Goulash"],["prep","Подготовка"]].forEach(([k,t])=>{
     const b=document.createElement("button"); b.type="button"; b.textContent=t; b.setAttribute("aria-pressed",k===filter?"true":"false");
     b.addEventListener("click",()=>{filter=k; fl.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false")); render();});
     fl.appendChild(b);
@@ -582,7 +639,17 @@ const G=[[2, "ролл классический с курицей, от 1 200 �
     try{ const ps=await user.profiles(ids); ids.forEach(i=>{ names[i]=(ps[i]&&ps[i].name)||"Коллега"; }); }catch(e){}
     render();
   }
+  window.__ctlToggle=(id,val)=>toggle(id,val);
   async function toggle(id,val,cb){
+    if(readonly){ render(); return; }
+    if(sheet){
+      const nm=myName();
+      if(!nm){ setMode("Сначала впишите своё имя в поле «Ваше имя для отметок», потом ставьте галочку."); render(); const f=document.querySelector(".ctl-name:not([hidden]) .nm-in"); if(f) f.focus(); return; }
+      const prev=state[id]; state[id]=val?{done:true,by:nm,at:Date.now()}:{done:false}; names[nm]=nm; render();
+      try{ const r=await fetch(SHEET_URL,{method:"POST",redirect:"follow",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({id,done:val,by:nm})}); if(!r.ok) throw new Error("http"); fromSheet(await r.json()); }
+      catch(e){ state[id]=prev; render(); setMode("Не получилось сохранить отметку. Проверьте интернет и попробуйте ещё раз."); }
+      return;
+    }
     if(!db){ state[id]=val?{done:true,at:Date.now()}:{done:false}; saveLocal(); render(); return; }
     let me=null; try{ me=user?await user.id():null; }catch(e){}
     const prev=state[id];
@@ -592,6 +659,12 @@ const G=[[2, "ролл классический с курицей, от 1 200 �
   }
   loadLocal(); render();
   (async()=>{
+    if(SHEET_URL){
+      sheet=true; setMode("Загружаю отметки…");
+      try{ await sheetLoad(); initNames(); setMode("Отметки общие, хранятся в Google Таблице. Видны всем, кто открывает план."); setInterval(()=>{ sheetLoad().catch(()=>{}); },30000); }
+      catch(e){ sheet=false; readonly=true; setMode("Отсюда отметки недоступны. Галочки ставим на сайте: "+SITE_URL); render(); }
+      return;
+    }
     try{ db=await window.claude?.use?.("db"); }catch(e){ db=null; }
     try{ user=await window.claude?.use?.("user"); }catch(e){ user=null; }
     if(!db){ mode.textContent="Здесь отметки сохраняются только в вашем браузере. Общие отметки для команды работают на странице в Claude."; return; }
@@ -606,6 +679,67 @@ const G=[[2, "ролл классический с курицей, от 1 200 �
   })();
 })();
 </script>
+<style>
+.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;gap:6px;flex-wrap:wrap;max-width:1080px;margin:0 auto;padding:10px 16px;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs button{font:inherit;font-size:14px;font-weight:600;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:99px;padding:7px 16px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.vkc .copy{margin:0}
+.vk-meta{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.vk-note{font-size:13px;color:var(--promo)}
+.vk-act{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.vk-act button{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:8px;padding:5px 12px;cursor:pointer}
+.vkc.done{opacity:.6}
+</style>
+<script>
+(function(){
+  const P=[{"id": "vk01", "d": "1.12", "k": "Пост", "t": "Предзаказ на Новый год", "n": "Закрепить пост, поменять обложку группы на «Предзаказ на Новый год»", "x": "Новый год в этот раз начинается 31 декабря, это выходной. Готовить в такой день не хочется никому.\n\nС сегодняшнего дня принимаем предзаказы на 31 декабря и 1 января. Выбираете время, мы привозим к столу.\n\nКто оформит до 20 декабря, тому положим в подарок Кальцоне Цезарь и лимонад Арбуз. Заказ от 1 500 ₽, промокод ПРЕДЗАКАЗ.\n\nВремя на вечер 31-го разбирают быстрее всего, лучше не тянуть.\n\n🌍 ниндзяроллы.рф\n📲 iOS — vk.cc/cOmVMj\n📲 Android — vk.cc/cxBOVq\n📲 Канал в MAX — https://max.ru/id183001831624_biz"}, {"id": "vk02", "d": "1.12", "k": "Пост", "t": "Розыгрыш: 5 паст + Сет Вайб", "n": "", "x": "Разыгрываем пять паст разных вкусов и Сет Вайб.\n\nКак участвовать:\n1. Подписаться на группу\n2. Написать в комментариях, какую пасту вы бы взяли\n\nИтоги в пятницу, 4 декабря. Пятеро получат по пасте, один победитель заберёт Сет Вайб.\n\nПриз идёт подарком к заказу от 200 ₽, доставка или самовывоз.\n\n🌍 ниндзяроллы.рф\n📲 iOS — vk.cc/cOmVMj\n📲 Android — vk.cc/cxBOVq\n📲 Канал в MAX — https://max.ru/id183001831624_biz"}, {"id": "vkr01", "d": "1.12", "k": "Рассылка", "t": "Открыт предзаказ", "n": "15:00", "x": "Привет! Мы открыли предзаказ на 31 декабря и 1 января. Выбираете время доставки заранее, а до 20 декабря к предзаказу от 1 500 ₽ дарим Кальцоне Цезарь и лимонад. Промокод ПРЕДЗАКАЗ.\nОформить: ниндзяроллы.рф"}, {"id": "vkp2", "d": "2.12", "k": "Пост", "t": "Подарок дня: ролл с курицей", "n": "", "x": "Среда, середина недели, сил готовить уже нет.\n\nСегодня к заказу от 1 200 ₽ дарим ролл классический с курицей. Промокод РОЛЛСРЕДА, только сегодня.\n\n🌍 ниндзяроллы.рф\n📲 iOS — vk.cc/cOmVMj\n📲 Android — vk.cc/cxBOVq\n📲 Канал в MAX — https://max.ru/id183001831624_biz"}, {"id": "vkm2", "d": "2.12", "k": "Рассылка", "t": "Ролл в подарок", "n": "15:00", "x": "Только сегодня: ролл классический с курицей в подарок к заказу от 1 200 ₽. Промокод РОЛЛСРЕДА. ниндзяроллы.рф"}, {"id": "vk03", "d": "4.12", "k": "Пост", "t": "Итоги: 5 паст + Сет Вайб", "n": "", "x": "Подводим итоги розыгрыша паст.\n\nПобедители: [имена]\nСет Вайб забирает: [имя]\n\nНапишите нам в сообщения группы, пришлём промокод. Приз можно забрать с заказом от 200 ₽ в течение 10 дней.\n\n🌍 ниндзяроллы.рф\n📲 iOS — vk.cc/cOmVMj\n📲 Android — vk.cc/cxBOVq\n📲 Канал в MAX — https://max.ru/id183001831624_biz"}, {"id": "vkp4", "d": "4.12", "k": "Пост", "t": "Подарок дня: дольки к пицце", "n": "", "x": "Пятница, а значит, пицца. К ней сегодня дарим картофельные дольки.\n\nЗаказ с пиццей от 1 500 ₽, промокод ДОЛЬКИ. Действует только сегодня.\n\n🌍 ниндзяроллы.рф\n📲 iOS — vk.cc/cOmVMj\n📲 Android — vk.cc/cxBOVq\n📲 Канал в MAX — https://max.ru/id183001831624_biz"}, {"id": "vkm4", "d": "4.12", "k": "Рассылка", "t": "Дольки к пицце", "n": "15:00", "x": "Пятница! Закажите пиццу от 1 500 ₽ сегодня, и мы положим картофельные дольки в подарок. Промокод ДОЛЬКИ. ниндзяроллы.рф"}, {"id": "vk04", "d": "5.12", "k": "Пост", "t": "День ниндзя + квиз", "n": "Ответы на квиз уточнить перед публикацией", "x": "Сегодня Международный день ниндзя. Да, такой праздник правда есть, и нам его пропускать нельзя.\n\nОтмечаем так:\n• весь день двойные баллы за заказы\n• квиз из пяти вопросов в комментариях\n\nКто ответит на все пять, получит промокод НИНДЗЯ: пицца 25 см (Крэнг или Фри пепперони) в подарок к заказу от 1 500 ₽. Даже если где-то ошибётесь. Код действует до 7 декабря.\n\nВопросы:\n1. Сколько роллов в Сете Огромный?\n2. Какая пицца у нас самая заказываемая?\n3. Что внутри Кальцоне Цезарь?\n4. Как называется наш фирменный ролл?\n5. Во сколько начинаются Счастливые часы?\n\n🌍 ниндзяроллы.рф\n📲 iOS — vk.cc/cOmVMj\n📲 Android — vk.cc/cxBOVq\n📲 Канал в MAX — https://max.ru/id183001831624_biz"}, {"id": "vk05", "d": "5.12", "k": "Пост", "t": "Старт крупного розыгрыша в MAX", "n": "", "x": "Подвели итоги прошлого розыгрыша, поздравляем [имя].\n\nА в MAX уже начался следующий. Разыгрываем [приз]. Итоги 19 декабря.\n\nУчаствовать можно только в канале MAX: подписаться и поставить реакцию под постом.\nhttps://max.ru/id183001831624_biz\n\n🌍 ниндзяроллы.рф\n📲 iOS — vk.cc/cOmVMj\n📲 Android — vk.cc/cxBOVq\n📲 Канал в MAX — https://max.ru/id183001831624_biz"}, {"id": "vkr02", "d": "5.12", "k": "Рассылка", "t": "День ниндзя + розыгрыш в MAX", "n": "15:00", "x": "Сегодня Международный день ниндзя. Весь день двойные баллы за заказы, а в группе квиз с пиццей в подарок (код НИНДЗЯ, заказ от 1 500 ₽).\nИ ещё: в нашем MAX стартовал новый большой розыгрыш, приз [приз]. Участвовать: https://max.ru/id183001831624_biz"}, {"id": "vk06", "d": "7.12", "k": "Пост", "t": "Корпоратив без готовки", "n": "Запустить рекламу на Можгу, аудитория: работающие 25–50", "x": "Если на работе собираетесь отмечать Новый год, еду можем взять на себя.\n\nПривезём сеты и пиццы к нужному часу, на любое количество людей. Заказ лучше оформить хотя бы за день.\n\nК заказу от 5 000 ₽ дарим пиццу Крэнг 30 см. Промокод ОФИС, заказы на 21–30 декабря.\n\nВопросы и заказ: в сообщения группы или по телефону.\n\n🌍 ниндзяроллы.рф\n📲 iOS — vk.cc/cOmVMj\n📲 Android — vk.cc/cxBOVq\n📲 Канал в MAX — https://max.ru/id183001831624_biz"}, {"id": "vk07", "d": "7.12", "k": "Пост", "t": "Розыгрыш: воки + рис + Сет Симба", "n": "", "x": "Новая неделя, новый розыгрыш. Разыгрываем три вока, два риса с креветками и Сет Симба.\n\nРис с креветками появился у нас в ноябре, кто ещё не пробовал, вот повод.\n\nКак участвовать: подписаться и написать в комментариях, что выбрали бы.\nИтоги в пятницу, 11 декабря.\n\nПриз идёт подарком к заказу от 200 ₽, доставка или самовывоз.\n\n🌍 ниндзяроллы.рф\n📲 iOS — vk.cc/cOmVMj\n📲 Android — vk.cc/cxBOVq\n📲 Канал в MAX — https://max.ru/id183001831624_biz"}, {"id": "vkp8", "d": "8.12", "k": "Пост", "t": "Подарок дня: запечённый ролл", "n": "", "x": "Во вторник хочется чего-то тёплого. К заказу от 1 200 ₽ сегодня дарим запечённый ролл с курицей.\n\nПромокод ТЕПЛЫЙРОЛЛ, только сегодня.\n\n🌍 ниндзяроллы.рф\n📲 iOS — vk.cc/cOmVMj\n📲 Android — vk.cc/cxBOVq\n📲 Канал в MAX — https://max.ru/id183001831624_biz"}, {"id": "vkm8", "d": "8.12", "k": "Рассылка", "t": "Тёплый ролл в подарок", "n": "15:00", "x": "Сегодня к заказу от 1 200 ₽ дарим запечённый ролл с курицей. Промокод ТЕПЛЫЙРОЛЛ, действует до конца дня. ниндзяроллы.рф"}, {"id": "vk08", "d": "11.12", "k": "Пост", "t": "Старт адвент-календаря в MAX", "n": "", "x": "В нашем канале MAX начался адвент-календарь. 14 дней, каждый день в 10:00 открываем новое окно: подарки к заказу, баллы, мини-розыгрыши. В финале разыграем Сет Царский среди тех, кто откроет все окна.\n\nОкна только в MAX, здесь их не будет:\nhttps://max.ru/id183001831624_biz\n\n🌍 ниндзяроллы.рф\n📲 iOS — vk.cc/cOmVMj\n📲 Android — vk.cc/cxBOVq\n📲 Канал в MAX — https://max.ru/id183001831624_biz"}, {"id": "vk09", "d": "11.12", "k": "Пост", "t": "Напоминание о предзаказе", "n": "", "x": "Напоминаем: предзаказы на 31 декабря и 1 января уже идут. Время на вечер 31-го постепенно заканчивается.\n\nДо 20 декабря к предзаказу от 1 500 ₽ дарим Кальцоне Цезарь и лимонад. Промокод ПРЕДЗАКАЗ.\n\n🌍 ниндзяроллы.рф\n📲 iOS — vk.cc/cOmVMj\n📲 Android — vk.cc/cxBOVq\n📲 Канал в MAX — https://max.ru/id183001831624_biz"}, {"id": "vk10", "d": "11.12", "k": "Пост", "t": "Итоги: воки + рис + Сет Симба", "n": "", "x": "Итоги недели.\n\nВоки и рис с креветками выиграли: [имена]\nСет Симба забирает: [имя]\n\nНапишите в сообщения группы, пришлём промокод. Срок 10 дней, к заказу от 200 ₽.\n\n🌍 ниндзяроллы.рф\n📲 iOS — vk.cc/cOmVMj\n📲 Android — vk.cc/cxBOVq\n📲 Канал в MAX — https://max.ru/id183001831624_biz"}, {"id": "vkp11", "d": "11.12", "k": "Пост", "t": "Подарок дня: Кальцоне Цезарь к пицце", "n": "", "x": "Пицца в пятницу почти традиция. Сегодня к ней дарим Кальцоне Цезарь.\n\nЗаказ с пиццей от 1 500 ₽, промокод КАЛЬЦОНЕ. Только сегодня.\n\n🌍 ниндзяроллы.рф\n📲 iOS — vk.cc/cOmVMj\n📲 Android — vk.cc/cxBOVq\n📲 Канал в MAX — https://max.ru/id183001831624_biz"}, {"id": "vkr03", "d": "11.12", "k": "Рассылка", "t": "Адвент в MAX", "n": "15:00", "x": "Начался наш адвент-календарь в MAX: 14 дней подарков, каждый день новое окно в 10:00. В финале Сет Царский. Заходите: https://max.ru/id183001831624_biz"}, {"id": "vkm11", "d": "11.12", "k": "Рассылка", "t": "Кальцоне к пицце", "n": "15:00", "x": "Сегодня к заказу с пиццей от 1 500 ₽ дарим Кальцоне Цезарь. Промокод КАЛЬЦОНЕ. ниндзяроллы.рф"}, {"id": "vk11", "d": "14.12", "k": "Пост", "t": "Розыгрыш: 5 роллеров + Сет Любимый", "n": "", "x": "Разыгрываем пять роллеров и Сет Любимый.\n\nРоллеры появились у нас недавно, кто ещё не пробовал, вот повод.\n\nКак участвовать: подписаться и написать в комментариях, с какой начинкой хотите: курица, креветка или лосось.\nИтоги в пятницу, 18 декабря.\n\nПриз идёт подарком к заказу от 200 ₽, доставка или самовывоз.\n\n🌍 ниндзяроллы.рф\n📲 iOS — vk.cc/cOmVMj\n📲 Android — vk.cc/cxBOVq\n📲 Канал в MAX — https://max.ru/id183001831624_biz"}, {"id": "vkp15", "d": "15.12", "k": "Пост", "t": "Подарок дня: лимонад Арбуз", "n": "", "x": "Зима за окном, а у нас лимонад Арбуз. Немного лета к ужину.\n\nСегодня дарим его к заказу от 1 200 ₽. Промокод ЛИМОНАД.\n\n🌍 ниндзяроллы.рф\n📲 iOS — vk.cc/cOmVMj\n📲 Android — vk.cc/cxBOVq\n📲 Канал в MAX — https://max.ru/id183001831624_biz"}, {"id": "vkm15", "d": "15.12", "k": "Рассылка", "t": "Лимонад в подарок", "n": "15:00", "x": "Только сегодня: лимонад Арбуз в подарок к заказу от 1 200 ₽. Промокод ЛИМОНАД. ниндзяроллы.рф"}, {"id": "vk12", "d": "16.12", "k": "Пост", "t": "Напоминание про адвент", "n": "", "x": "Адвент-календарь в MAX идёт уже неделю. Впереди ещё 8 окон и финальный розыгрыш Сета Царского.\n\nПрисоединиться никогда не поздно: https://max.ru/id183001831624_biz\n\n🌍 ниндзяроллы.рф\n📲 iOS — vk.cc/cOmVMj\n📲 Android — vk.cc/cxBOVq\n📲 Канал в MAX — https://max.ru/id183001831624_biz"}, {"id": "vkp17", "d": "17.12", "k": "Пост", "t": "Подарок дня: онигири к сету", "n": "", "x": "Берёте сет на компанию? Сегодня к любому сету дарим горячий онигири с крабом.\n\nПромокод КРАБ, только сегодня.\n\n🌍 ниндзяроллы.рф\n📲 iOS — vk.cc/cOmVMj\n📲 Android — vk.cc/cxBOVq\n📲 Канал в MAX — https://max.ru/id183001831624_biz"}, {"id": "vkm17", "d": "17.12", "k": "Рассылка", "t": "Онигири к сету", "n": "15:00", "x": "Сегодня к любому сету дарим горячий онигири с крабом. Промокод КРАБ. ниндзяроллы.рф"}, {"id": "vk13", "d": "18.12", "k": "Пост", "t": "Итоги: роллеры + Сет Любимый. Подарок за предзаказ до 20-го", "n": "", "x": "Итоги розыгрыша.\n\nРоллеры выиграли: [имена]\nСет Любимый забирает: [имя]\n\nНапишите нам в сообщения, пришлём промокод.\n\nИ напоминаем: подарок за предзаказ на Новый год действует только до 20 декабря. Кальцоне Цезарь и лимонад к предзаказу от 1 500 ₽, промокод ПРЕДЗАКАЗ.\n\n🌍 ниндзяроллы.рф\n📲 iOS — vk.cc/cOmVMj\n📲 Android — vk.cc/cxBOVq\n📲 Канал в MAX — https://max.ru/id183001831624_biz"}, {"id": "vkr04", "d": "18.12", "k": "Рассылка", "t": "Подарок за предзаказ до 20-го", "n": "15:00", "x": "Осталось два дня: до 20 декабря к предзаказу на Новый год от 1 500 ₽ дарим Кальцоне Цезарь и лимонад. Промокод ПРЕДЗАКАЗ. ниндзяроллы.рф"}, {"id": "vk14", "d": "19.12", "k": "Пост", "t": "Розыгрыш ёлки в MAX + кидс бокс", "n": "Подвести итоги крупного розыгрыша 5–19.12 перед этим постом", "x": "Ёлки ещё нет? Разыгрываем искусственную ёлку в нашем MAX. Итоги 25 декабря, так что поставить её успеете до праздника.\n\nУчаствовать: подписаться на канал и поставить реакцию под постом.\nhttps://max.ru/id183001831624_biz\n\nА ещё сегодня Николин день, детям принято дарить подарки. У нас для них есть кидс бокс с игрушкой внутри, его можно добавить к любому заказу.\n\n🌍 ниндзяроллы.рф\n📲 iOS — vk.cc/cOmVMj\n📲 Android — vk.cc/cxBOVq\n📲 Канал в MAX — https://max.ru/id183001831624_biz"}, {"id": "vkr07", "d": "19.12", "k": "Рассылка", "t": "Розыгрыш ёлки в MAX", "n": "15:00", "x": "Разыгрываем ёлку! Итоги 25 декабря, успеете поставить к Новому году. Участвовать можно в нашем MAX: https://max.ru/id183001831624_biz"}, {"id": "vk15", "d": "21.12", "k": "Пост", "t": "Розыгрыш: 5 фри-паст + Сет Хит New", "n": "", "x": "Разыгрываем пять фри-паст и Сет Хит New.\n\nФри-пасты появились в ноябре, и у них уже есть свои поклонники.\n\nКак участвовать: подписаться и написать в комментариях «хочу».\nИтоги 24 декабря.\n\nПриз идёт подарком к заказу от 200 ₽, доставка или самовывоз.\n\n🌍 ниндзяроллы.рф\n📲 iOS — vk.cc/cOmVMj\n📲 Android — vk.cc/cxBOVq\n📲 Канал в MAX — https://max.ru/id183001831624_biz"}, {"id": "vkp22", "d": "22.12", "k": "Пост", "t": "Подарок дня: пицца Сырная", "n": "", "x": "До Нового года меньше 10 дней. Сегодня к заказу от 1 800 ₽ дарим пиццу Сырную 25 см.\n\nПромокод ПИЦЦАВТ, только сегодня.\n\n🌍 ниндзяроллы.рф\n📲 iOS — vk.cc/cOmVMj\n📲 Android — vk.cc/cxBOVq\n📲 Канал в MAX — https://max.ru/id183001831624_biz"}, {"id": "vkm22", "d": "22.12", "k": "Рассылка", "t": "Пицца в подарок", "n": "15:00", "x": "Сегодня к заказу от 1 800 ₽ дарим пиццу Сырную 25 см. Промокод ПИЦЦАВТ. ниндзяроллы.рф"}, {"id": "vk16", "d": "24.12", "k": "Пост", "t": "Итоги: фри-пасты + Сет Хит New", "n": "", "x": "Итоги розыгрыша.\n\nФри-пасты выиграли: [имена]\nСет Хит New забирает: [имя]\n\nПишите нам в сообщения за промокодом.\n\n🌍 ниндзяроллы.рф\n📲 iOS — vk.cc/cOmVMj\n📲 Android — vk.cc/cxBOVq\n📲 Канал в MAX — https://max.ru/id183001831624_biz"}, {"id": "vkp24", "d": "24.12", "k": "Пост", "t": "Подарок дня: Сет Фреш", "n": "", "x": "Большой заказ перед праздниками? К заказу от 2 500 ₽ сегодня дарим Сет Фреш целиком.\n\nПромокод ФРЕШ, только сегодня.\n\n🌍 ниндзяроллы.рф\n📲 iOS — vk.cc/cOmVMj\n📲 Android — vk.cc/cxBOVq\n📲 Канал в MAX — https://max.ru/id183001831624_biz"}, {"id": "vkm24", "d": "24.12", "k": "Рассылка", "t": "Сет Фреш в подарок", "n": "15:00", "x": "Только сегодня: к заказу от 2 500 ₽ дарим Сет Фреш. Промокод ФРЕШ. ниндзяроллы.рф"}, {"id": "vk17", "d": "25.12", "k": "Пост", "t": "Итоги ёлки + розыгрыш тюбинга в MAX", "n": "", "x": "Ёлка нашла хозяина: поздравляем [имя]!\n\nА в MAX уже новый розыгрыш, на каникулы. Разыгрываем [тюбинг или санки], итоги 8 января.\n\nУчаствовать: https://max.ru/id183001831624_biz\n\n🌍 ниндзяроллы.рф\n📲 iOS — vk.cc/cOmVMj\n📲 Android — vk.cc/cxBOVq\n📲 Канал в MAX — https://max.ru/id183001831624_biz"}, {"id": "vkr08", "d": "25.12", "k": "Рассылка", "t": "Розыгрыш тюбинга в MAX", "n": "15:00", "x": "Ёлку разыграли, теперь разыгрываем [тюбинг или санки] на каникулы. Итоги 8 января, участвовать в нашем MAX: https://max.ru/id183001831624_biz"}, {"id": "vkp26", "d": "26.12", "k": "Пост", "t": "Подарок дня: пончики", "n": "", "x": "Суббота, можно и сладкого. К заказу от 1 200 ₽ сегодня дарим два клубнично-шоколадных пончика.\n\nПромокод ПОНЧИК.\n\n🌍 ниндзяроллы.рф\n📲 iOS — vk.cc/cOmVMj\n📲 Android — vk.cc/cxBOVq\n📲 Канал в MAX — https://max.ru/id183001831624_biz"}, {"id": "vkm26", "d": "26.12", "k": "Рассылка", "t": "Пончики в подарок", "n": "15:00", "x": "Сегодня к заказу от 1 200 ₽ дарим два пончика. Промокод ПОНЧИК. ниндзяроллы.рф"}, {"id": "vk18", "d": "28.12", "k": "Пост", "t": "Розыгрыш: завтрак 1 января + На двоих", "n": "", "x": "Утро 1 января обычно тихое и голодное. Разыгрываем пять наборов на завтрак (сырники и пончик) и комбо «На двоих».\n\nКак участвовать: подписаться и написать в комментариях, во сколько вы обычно просыпаетесь 1 января.\nИтоги 30 декабря, подарок можно забрать до 10 января.\n\nПриз идёт подарком к заказу от 200 ₽, доставка или самовывоз.\n\n🌍 ниндзяроллы.рф\n📲 iOS — vk.cc/cOmVMj\n📲 Android — vk.cc/cxBOVq\n📲 Канал в MAX — https://max.ru/id183001831624_biz"}, {"id": "vkp28", "d": "28.12", "k": "Пост", "t": "Подарок дня + последние слоты", "n": "", "x": "Сегодня к заказу от 1 500 ₽ дарим ролл с огурцом и лимонад Арбуз. Промокод ДУЭТ.\n\nИ важное: на 31 декабря осталось мало времени для доставки. Если ещё не оформили предзаказ, сейчас самое время.\n\n🌍 ниндзяроллы.рф\n📲 iOS — vk.cc/cOmVMj\n📲 Android — vk.cc/cxBOVq\n📲 Канал в MAX — https://max.ru/id183001831624_biz"}, {"id": "vkm28", "d": "28.12", "k": "Рассылка", "t": "Подарок дня + последние слоты", "n": "15:00", "x": "Сегодня к заказу от 1 500 ₽ дарим ролл и лимонад, промокод ДУЭТ. И на 31 декабря осталось мало свободного времени доставки, успейте оформить предзаказ. ниндзяроллы.рф"}, {"id": "vk19", "d": "30.12", "k": "Пост", "t": "Итоги: завтраки + На двоих", "n": "", "x": "Итоги последнего розыгрыша в этом году.\n\nЗавтраки выиграли: [имена]\nКомбо «На двоих» забирает: [имя]\n\nПишите нам в сообщения, промокоды действуют до 10 января.\n\n🌍 ниндзяроллы.рф\n📲 iOS — vk.cc/cOmVMj\n📲 Android — vk.cc/cxBOVq\n📲 Канал в MAX — https://max.ru/id183001831624_biz"}, {"id": "vkp30", "d": "30.12", "k": "Пост", "t": "Подарок дня: пицца Крэнг", "n": "", "x": "Предпоследний день года. К заказу от 2 000 ₽ дарим пиццу Крэнг 25 см.\n\nПромокод ПИЦЦАНГ, только сегодня.\n\n🌍 ниндзяроллы.рф\n📲 iOS — vk.cc/cOmVMj\n📲 Android — vk.cc/cxBOVq\n📲 Канал в MAX — https://max.ru/id183001831624_biz"}, {"id": "vkm30", "d": "30.12", "k": "Рассылка", "t": "Пицца в подарок", "n": "15:00", "x": "Сегодня к заказу от 2 000 ₽ дарим пиццу Крэнг 25 см. Промокод ПИЦЦАНГ. ниндзяроллы.рф"}, {"id": "vk20", "d": "31.12", "k": "Пост", "t": "Поздравление + режим работы", "n": "Время работы уточнить у руководителя", "x": "С наступающим!\n\nСпасибо, что весь год заказывали у нас, спорили, какая пицца лучше, и участвовали в розыгрышах.\n\nКак работаем в праздники:\n31 декабря: [время]\n1 января: [время]\n2–10 января: [время]\n\nПусть в новом году будет вкусно и спокойно.\n\n🌍 ниндзяроллы.рф\n📲 iOS — vk.cc/cOmVMj\n📲 Android — vk.cc/cxBOVq\n📲 Канал в MAX — https://max.ru/id183001831624_biz"}, {"id": "vkr06", "d": "31.12", "k": "Рассылка", "t": "Поздравление и режим работы", "n": "утро", "x": "С наступающим Новым годом! Спасибо, что были с нами весь год. В праздники работаем так: 31.12 [время], 1.01 [время], 2–10.01 [время]."}];
+  const tbP=document.getElementById("tb-plan"),tbV=document.getElementById("tb-vk"),pP=document.getElementById("tab-plan"),pV=document.getElementById("tab-vk");
+  function show(v){ pP.hidden=v; pV.hidden=!v; tbP.setAttribute("aria-selected",v?"false":"true"); tbV.setAttribute("aria-selected",v?"true":"false"); try{localStorage.setItem("nindek-tab",v?"vk":"plan");}catch(e){} }
+  tbP.addEventListener("click",()=>show(false)); tbV.addEventListener("click",()=>{show(true);window.scrollTo(0,0);});
+  let start=false; if(location.hash==="#vktab") start=true; else { try{ start=localStorage.getItem("nindek-tab")==="vk"; }catch(e){} }
+  show(start);
+  window.addEventListener("hashchange",()=>{ if(location.hash==="#vktab"){ show(true); window.scrollTo(0,0);} else if(location.hash&&location.hash!=="#vktab"){ show(false); const el=document.getElementById(location.hash.slice(1)); if(el) el.scrollIntoView(); } });
+  document.addEventListener("click",e=>{ const a=e.target.closest&&e.target.closest('a[href="#vktab"]'); if(a){ e.preventDefault(); show(true); window.scrollTo(0,0);} });
+  const list=document.getElementById("vk-list"); let state={}, names={}, filter="all";
+  const fl=document.getElementById("vk-filter");
+  [["all","Всё"],["Пост","Посты"],["Рассылка","Рассылки"],["todo","Не сделано"]].forEach(([k,t])=>{const b=document.createElement("button");b.type="button";b.textContent=t;b.setAttribute("aria-pressed",k===filter?"true":"false");b.addEventListener("click",()=>{filter=k;fl.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));render();});fl.appendChild(b);});
+  const fmt=t=>{try{return new Date(t).toLocaleString("ru-RU",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});}catch(e){return "";}};
+  function render(){
+    list.textContent=""; let done=0;
+    P.forEach(it=>{
+      const st=state[it.id]; const isDone=!!(st&&st.done); if(isDone) done++;
+      if(filter==="todo"&&isDone) return;
+      if(filter!=="all"&&filter!=="todo"&&it.k!==filter) return;
+      const card=document.createElement("article"); card.className="card vkc"+(isDone?" done":"");
+      const top=document.createElement("div"); top.className="card-top";
+      const h=document.createElement("h3"); h.textContent=it.t;
+      const meta=document.createElement("div"); meta.className="vk-meta";
+      const w=document.createElement("span"); w.className="when"; w.textContent=it.d+".12";
+      const tag=document.createElement("span"); tag.className="ch "+(it.k==="Пост"?"ch-vk":"ch-sms"); tag.textContent=it.k+(it.k==="Рассылка"&&it.n?", "+it.n:"");
+      meta.append(w,tag); top.append(h,meta); card.appendChild(top);
+      if(it.k==="Пост"&&it.n){ const n=document.createElement("p"); n.className="vk-note"; n.textContent="⚠ "+it.n; card.appendChild(n); }
+      const pre=document.createElement("div"); pre.className="copy"; pre.textContent=it.x; card.appendChild(pre);
+      const act=document.createElement("div"); act.className="vk-act";
+      const cp=document.createElement("button"); cp.type="button"; cp.textContent="Скопировать";
+      cp.addEventListener("click",async()=>{ try{ await navigator.clipboard.writeText(it.x); cp.textContent="Скопировано"; }catch(e){ const r=document.createRange(); r.selectNodeContents(pre); const sel=getSelection(); sel.removeAllRanges(); sel.addRange(r); cp.textContent="Выделено, нажмите Cmd+C"; } setTimeout(()=>cp.textContent="Скопировать",2000); });
+      const lab=document.createElement("label"); lab.className="ctl-cell";
+      const cb=document.createElement("input"); cb.type="checkbox"; cb.checked=isDone; cb.setAttribute("aria-label","Готово: "+it.t);
+      cb.addEventListener("change",()=>{ if(window.__ctlToggle) window.__ctlToggle(it.id,cb.checked); });
+      const tx=document.createElement("span"); tx.textContent="Готово";
+      const who=document.createElement("span"); who.className="ctl-who";
+      if(isDone){ const nm=(st.by&&names[st.by])||""; who.textContent=(nm?nm+", ":"")+(st.at?fmt(st.at):""); }
+      lab.append(cb,tx,who); act.append(cp,lab); card.appendChild(act);
+      list.appendChild(card);
+    });
+    document.getElementById("vk-count").textContent="Сделано "+done+" из "+P.length;
+    document.getElementById("vk-bar").style.width=(P.length?done/P.length*100:0)+"%";
+  }
+  try{ state=JSON.parse(localStorage.getItem("nindek-ctl")||"{}")||{}; }catch(e){ state={}; }
+  document.addEventListener("ctl",e=>{ state=e.detail.state||{}; names=e.detail.names||{}; render(); });
+  render();
+})();
+</script>
+<style>.ctl-name{display:inline-flex;align-items:center;gap:8px;font-size:14px;margin-top:4px}.ctl-name input{font:inherit;font-size:14px;padding:5px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);min-width:0;width:180px;max-width:60vw}</style>
 
 </body>
 </html>
